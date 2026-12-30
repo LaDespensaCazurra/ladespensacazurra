@@ -1,0 +1,5 @@
+# Configuración de Netlify para La Despensa Cazurra
+# La web es estática: no hay que compilar nada. Se publica tal cual la carpeta web/.
+[build]
+  publish = "web"
+  command = ""
