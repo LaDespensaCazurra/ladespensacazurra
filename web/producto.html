@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto · La Despensa Cazurra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Caudex:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --burdeos: #680F0F; --crema: #FEF5D1; --crema2: #F6E8B8; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--crema); color: #2A0A0A; font: 1.125rem/1.6 "Caudex", Georgia, serif; }
+    header { background: var(--burdeos); color: var(--crema); padding: 18px 20px; }
+    header a { color: inherit; font: 700 1.2rem "Playfair Display", Georgia, serif; }
+    main { max-width: 1040px; margin: auto; padding: 32px 20px; }
+    a { color: var(--burdeos); }
+    .producto { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+    .foto { min-height: 240px; background: var(--crema2); display: grid; place-items: center; }
+    .foto img { display: block; width: 100%; max-height: 500px; object-fit: contain; }
+    h1 { font-family: "Playfair Display", Georgia, serif; color: var(--burdeos); line-height: 1.2; }
+    .precio { font-weight: 700; color: var(--burdeos); }
+    button { font: 700 1rem "Caudex", Georgia, serif; background: var(--burdeos); color: var(--crema); padding: 13px 24px; border: 0; border-radius: 4px; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    @media (max-width: 780px) { .producto { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">La Despensa Cazurra</a></header>
+  <main>
+    <a href="index.html#nuestros-productos">← Volver a los productos</a>
+    <p>Carrito: <span id="contador">0</span></p>
+    <p id="error" role="alert" hidden></p>
+    <article class="producto" id="producto" hidden>
+      <div class="foto">
+        <img id="imagen" alt="" hidden>
+        <span id="sin-imagen">Imagen pendiente</span>
+      </div>
+      <div>
+        <h1 id="nombre"></h1>
+        <p id="proveedor"></p>
+        <p id="descripcion"></p>
+        <p class="precio" id="precio"></p>
+        <button type="button" id="anadir">Añadir al carrito</button>
+        <button type="button" id="comprar" disabled>Comprar</button>
+        <p id="estado" role="status" aria-live="polite"></p>
+      </div>
+    </article>
+  </main>
+  <script src="catalogo.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const producto = id && Object.prototype.hasOwnProperty.call(CATALOGO, id) ? CATALOGO[id] : null;
+    const estado = document.getElementById("estado");
+    const error = document.getElementById("error");
+
+    function actualizarContador() {
+      try {
+        document.getElementById("contador").textContent = leerCarrito().reduce((suma, item) => suma + item.cantidad, 0);
+      } catch (e) {
+        console.error("No se pudo leer el carrito:", e);
+        document.getElementById("contador").textContent = "—";
+        error.textContent = "No se pudo leer el carrito. Revisa el almacenamiento del navegador.";
+        error.hidden = false;
+      }
+    }
+    actualizarContador();
+    window.addEventListener("storage", e => { if (e.key === CLAVE_CARRITO || e.key === null) actualizarContador(); });
+    window.addEventListener("pageshow", actualizarContador);
+
+    if (!producto) {
+      error.textContent = "Producto no encontrado.";
+      error.hidden = false;
+    } else {
+      document.title = `${producto.nombre} · La Despensa Cazurra`;
+      document.getElementById("producto").hidden = false;
+      document.getElementById("nombre").textContent = producto.nombre;
+      document.getElementById("proveedor").textContent = producto.proveedor;
+      document.getElementById("descripcion").textContent = producto.descripcion;
+      document.getElementById("precio").textContent = producto.precio == null
+        ? "Precio pendiente" : new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(producto.precio);
+
+      if (producto.imagen) {
+        const imagen = document.getElementById("imagen");
+        imagen.addEventListener("error", () => {
+          imagen.hidden = true;
+          document.getElementById("sin-imagen").hidden = false;
+        });
+        imagen.src = producto.imagen;
+        imagen.alt = producto.nombre;
+        imagen.hidden = false;
+        document.getElementById("sin-imagen").hidden = true;
+      }
+
+      document.getElementById("anadir").addEventListener("click", () => {
+        try {
+          const carrito = leerCarrito();
+          const item = carrito.find(entrada => entrada.id === id);
+          if (item) {
+            if (!Number.isSafeInteger(item.cantidad + 1)) throw new Error("Cantidad demasiado alta");
+            item.cantidad += 1;
+          } else carrito.push({ id, cantidad: 1 });
+          guardarCarrito(carrito);
+          actualizarContador();
+          estado.textContent = "Producto añadido al carrito.";
+        } catch (e) {
+          console.error("No se pudo guardar el carrito:", e);
+          estado.textContent = "No se pudo guardar el carrito. Revisa el almacenamiento del navegador.";
+        }
+      });
+
+      const comprar = document.getElementById("comprar");
+      if (producto.stripeUrl) {
+        try {
+          const url = new URL(producto.stripeUrl);
+          if (url.protocol !== "https:") throw new Error("La URL de pago debe usar HTTPS");
+          comprar.disabled = false;
+          comprar.addEventListener("click", () => { location.href = url.href; });
+        } catch (e) {
+          console.error("URL de Stripe no válida:", e);
+          estado.textContent = "La URL de compra no está configurada correctamente.";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestros productos · La Despensa Cazurra</title>
+</head>
+<body>
+  <a href="index.html#nuestros-productos">Ver nuestros productos</a>
+  <script>
+    const destino = new URL("index.html", location.href);
+    destino.search = location.search;
+    destino.hash = "nuestros-productos";
+    location.replace(destino.href);
+  </script>
+</body>
+</html>

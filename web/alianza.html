@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Despensa Cazurra y La Chinata · La alianza</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="theme-color" content="#680F0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni&display=swap" rel="stylesheet">
+  <style>
+    :root { --burdeos: #680F0F; --crema: #FEF5D1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--crema); color: #1A1414; font: clamp(1.1rem, 2.6vw, 1.85rem)/1.35 "Libre Bodoni", Georgia, serif; }
+    main { max-width: 1140px; margin: 0 auto; padding: 20px 24px 40px; }
+    a { color: var(--burdeos); }
+    a:focus-visible { outline: 3px solid var(--burdeos); outline-offset: 3px; }
+    .volver { font-size: 1rem; }
+    h1 { margin: 16px 0 32px; }
+    h1 img { display: block; width: 100%; max-width: 1098px; height: auto; margin: 0 auto; }
+    .texto { max-width: 1076px; margin: 0 auto 24px; }
+    .emblemas { display: flex; justify-content: center; align-items: center; gap: 24px; }
+    .emblemas a { display: block; border-radius: 50%; flex: 0 1 328px; }
+    .emblemas img { display: block; max-width: 100%; height: auto; }
+    .apreton { flex: 0 1 292px; min-width: 0; }
+    @media (max-width: 780px) {
+      .emblemas { flex-direction: column; }
+      .emblemas a, .apreton { flex: none; width: min(260px, 100%); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="volver" href="index.html">← Volver al inicio</a>
+    <h1><img src="img/alianza-titulo.png" width="1098" height="76" alt="¡La Despensa Cazurra y La Chinata van de la mano!"></h1>
+    <p class="texto">La Despensa Cazurra con sus productos leoneses y La Chinata con sus productos extremeños, hacen que nuestra página sea el lugar perfecto para hacer un pedido de productos Gourmet y una de las mejores opciones para llevar a su mesa productos de calidad, muchos de ellos premiados por jurado internacional como nuestras mieles, chorizos o quesos. Todo junto en la misma página para facilitar tus compras.</p>
+    <div class="emblemas">
+      <a href="productos.html?marca=chinata" target="_blank" rel="noopener noreferrer">
+        <img src="img/alianza-chinata.png" width="328" height="328" alt="Ver productos de La Chinata">
+      </a>
+      <img class="apreton" src="img/alianza-manos.png" width="292" height="210" alt="Apretón de manos">
+      <a href="productos.html" target="_blank" rel="noopener noreferrer">
+        <img src="img/alianza-despensa.png" width="328" height="328" alt="Ver todos los productos de La Despensa Cazurra">
+      </a>
+    </div>
+  </main>
+</body>
+</html>

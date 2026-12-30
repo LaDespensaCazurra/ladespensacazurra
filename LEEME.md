@@ -1,0 +1,51 @@
+# Guía sencilla de la web de La Despensa Cazurra
+
+La web pública es **https://ladespensacazurra.com**. Está alojada en Netlify y el dominio se gestiona desde Squarespace. Esta guía explica dónde hacer los cambios habituales y cómo publicarlos, sin dar por hecho que sabes programar.
+
+## Qué hay en este repositorio
+
+- **`web/`**: contiene la web que ven los clientes.
+- **`web/index.html`**: página principal. Aquí están la mayoría de los textos, los datos de contacto y el diseño.
+- **`web/catalogo.js`**: información de los productos del catálogo y de las páginas de producto.
+- **`web/img/`**: fotografías, logos e iconos usados en la web. Si cambias una imagen, conserva su nombre y su ubicación para que la página pueda encontrarla.
+- **`qr/`**: imágenes de los códigos QR de la web.
+- **`netlify.toml`**: ajustes técnicos de publicación. No hace falta tocarlo para cambiar textos o fotos.
+
+La página principal carga `catalogo.js`, pero no carga `app.js`. Para cambiar algo que se vea en la web, no edites `app.js` salvo que alguien que mantenga el sitio te indique que debes hacerlo.
+
+## Cambiar un texto, un horario o un dato de contacto
+
+1. Abre `web/index.html` con un editor de texto o de código.
+2. Busca el texto que quieres cambiar. Los datos principales están agrupados bajo nombres como `TIENDA` (contacto, horario y textos), `LEGAL` (datos legales) y `VARIEDADES` (familias de productos).
+3. Cambia solo el texto que va entre comillas. Conserva las comillas, las comas y las llaves que lo rodean; son parte de la estructura del archivo.
+4. Guarda el archivo y comprueba la página antes de publicarla.
+
+Para cambiar nombres, descripciones o información de productos del catálogo, revisa `web/catalogo.js`. Si no encuentras el dato o no estás segura de qué parte cambiar, pide ayuda antes de editar el código.
+
+## Ver el cambio antes de publicarlo
+
+Puedes abrir `web/index.html` en un navegador para revisar la página principal en tu ordenador. Comprueba también que se vea bien en una pantalla estrecha, como la de un móvil. Si alguna función del catálogo no funciona al abrir el archivo directamente, no significa necesariamente que esté rota: algunas funciones solo trabajan cuando la web está publicada.
+
+## Publicar los cambios
+
+Netlify publica la web cuando se envían los cambios del repositorio a la rama `main`. Si usas **GitHub Desktop**:
+
+1. Abre en GitHub Desktop este repositorio y revisa la lista de cambios.
+2. Escribe una breve descripción de lo que has cambiado y pulsa **Commit to main**.
+3. Pulsa **Push origin** para enviar los cambios.
+4. Netlify publicará la nueva versión automáticamente en unos segundos o minutos.
+
+Si no utilizas GitHub Desktop, pide a quien gestione el repositorio que publique los cambios. No arrastres archivos a Netlify ni cambies sus ajustes de publicación sin confirmarlo: el proyecto está conectado al repositorio.
+
+Si algo sale mal, en Netlify → **Deploys** se puede volver a publicar una versión anterior. El repositorio debe seguir siendo **público**; cambiarlo a privado puede impedir las publicaciones de colaboradores en el plan actual. No guardes contraseñas ni claves en este repositorio.
+
+## Cosas importantes que no hay que cambiar por accidente
+
+- **Dominio y correo:** el dominio se gestiona en Squarespace. Los registros `A @ → 75.2.60.5` y `CNAME www → ladespensacazurra.netlify.app` se usan para la web. No cambies los registros `MX` ni `TXT`: son necesarios para el correo de Google.
+- **HTTPS:** el certificado de seguridad se renueva automáticamente.
+- **Cookies y analítica:** la web indica que no usa cookies propias de análisis ni publicidad. Si se añade una herramienta de análisis o un servicio externo, hay que revisar el consentimiento y la política de cookies.
+
+## Pendientes conocidos
+
+- Completar los datos del Registro Mercantil en la información legal.
+- Dar de alta la web en Google Search Console y añadirla a Google Business Profile.
