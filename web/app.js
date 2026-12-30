@@ -517,14 +517,43 @@ function engancharEventosCarritoGlobales() {
   });
 }
 
+function resolverImagenApp(nombre, slugId) {
+  if (typeof resolverImagenProducto === "function") return resolverImagenProducto(nombre, slugId);
+  if (typeof IMAGENES_CATALOGO !== "undefined" && IMAGENES_CATALOGO[nombre]) return IMAGENES_CATALOGO[nombre];
+  return slugId ? `img/${slugId.replace(/-/g, "_")}.jpg` : "";
+}
+
 function buscarProductoPorSlug(slugObjetivo) {
+  if (typeof CATALOGO !== "undefined" && CATALOGO[slugObjetivo]) {
+    const item = CATALOGO[slugObjetivo];
+    return {
+      nombre: item.nombre,
+      marca: item.proveedor || "",
+      origen: "",
+      variedad: VARIEDADES.find(v => v.id === item.categoria) || null,
+      precio: item.precio,
+      formato: item.formato,
+      agotado: item.agotado,
+      imagen: item.imagen || resolverImagenApp(item.nombre, slugObjetivo)
+    };
+  }
   for (const variedad of VARIEDADES) {
     for (const marca of variedad.marcas || []) {
       const grupos = marca.grupos || [{ titulo: "", productos: marca.productos || [] }];
       for (const grupo of grupos) {
         for (const nombre of grupo.productos || []) {
-          if (slug(nombre) === slugObjetivo) {
-            return { nombre, marca: marca.nombre || "", origen: marca.origen || "", variedad };
+          const s = slug(nombre);
+          if (s === slugObjetivo) {
+            return {
+              nombre,
+              marca: marca.nombre || "",
+              origen: marca.origen || "",
+              variedad,
+              precio: null,
+              formato: "",
+              agotado: false,
+              imagen: resolverImagenApp(nombre, s)
+            };
           }
         }
       }
@@ -540,144 +569,22 @@ function pintar() {
   const h = decodeURIComponent(location.hash.slice(1));
   const rutas = { inicio: "inicio", "donde-estamos": "donde", "nuestros-productos": "productos", nosotros: "nosotros", ayuda: "ayuda", "aviso-legal": "legal", privacidad: "legal", cookies: "legal" };
   const pagina = h.startsWith("producto/") ? "producto" : (rutas[h] || (V.some((v) => v.id === h) ? "productos" : "inicio"));
-  const logo = esc(T.logo || "logo.png");
+  const logo = esc(T.logo || "img/logo.png");
   const nombreImg = T.logoNombre ? esc(T.logoNombre) : "";
-  const nombreImgOscuro = T.logoNombreOscuro ? esc(T.logoNombreOscuro) : nombreImg;
-
   const menu = [["inicio", "#inicio", "Inicio"], ["donde", "#donde-estamos", "Dónde estamos"], ["productos", "#nuestros-productos", "Nuestros productos"], ["nosotros", "#nosotros", "Nosotros"], ["ayuda", "#ayuda", "Ayuda"]];
   const cant = obtenerCarrito().reduce((sum, item) => sum + (item.quantity || 0), 0);
 
-  $("#cabecera").innerHTML = `<div class="wrap"><a class="logo-link" href="#inicio"><img class="logo-ico" src="${logo}" alt="">${nombreImg ? `<img class="nombre-img" src="${nombreImg}" width="358" height="55" alt="${esc(T.nombre)}">` : `<strong>${esc(T.nombre)}</strong>`}</a>`
-    + `<nav aria-label="Principal">${menu.map((m) => `<a href="${m[1]}"${m[0] === pagina ? ' aria-current="page"' : ""}>${m[2]}</a>`).join("")}<button type="button" class="carrito-btn" id="carrito-toggle" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="carrito-contador" data-cantidad="${cant}">${cant}</span></button></nav></div>`;
-
-  const ico = (a) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a}</svg>`;
-  const SVGS = {
-    instagram: ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>'),
-    facebook: ico('<path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3.5H9V20h3.5v-6.5h2.6l.6-3.5h-3.2V7.5c0-.6.4-1 1-1H15z"/>'),
-    whatsapp: ico('<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/>'),
-    tel: ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
-    mail: ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')
-  };
-  const redes = [["instagram", "Instagram", T.instagram], ["whatsapp", "WhatsApp", T.whatsapp ? "https://wa.me/" + T.whatsapp : ""], ["facebook", "Facebook", T.facebook], ["mail", "Correo electrónico", T.email ? "mailto:" + T.email : ""]].filter((r) => r[2]);
-  $("#pie").innerHTML = `<div class="wrap pie"><span>© ${new Date().getFullYear()} ${esc(T.nombre)} · ${esc(T.direccion)}<span class="pie-legal"><a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a></span></span><div class="redes">`
-    + redes.map((r) => r[2]
-      ? `<a href="${esc(r[2])}" aria-label="${r[1]}" title="${r[1]}"${r[0] !== "mail" ? ' target="_blank" rel="noopener"' : ""}>${SVGS[r[0]]}</a>`
-      : `<span role="img" aria-label="${r[1]} (próximamente)" title="Próximamente">${SVGS[r[0]]}</span>`).join("") + `</div></div>`;
-
-  document.title = T.nombre + " · Productos de León en Fuenlabrada";
-  const medirCab = () => document.documentElement.style.setProperty("--alto-cab", $("#cabecera").offsetHeight + "px");
-  medirCab();
-  if (window.ResizeObserver && !window.__roCab) { window.__roCab = new ResizeObserver(medirCab); window.__roCab.observe($("#cabecera")); }
-
-  const horario = () => T.horario.map((x) => `<li class="horas"><span>${esc(x[0])}</span>${esc(x[1])}</li>`).join("");
-  const contacto = () => [
-    T.telefono ? `Teléfono: <a href="tel:${esc(T.telefono.replace(/\s/g, ""))}">${esc(T.telefono)}</a>` : "",
-    T.whatsapp ? `WhatsApp: <a href="https://wa.me/${esc(T.whatsapp)}" target="_blank" rel="noopener">${esc(T.telefono)}</a>` : "",
-    T.email ? `Email: <a href="mailto:${esc(T.email)}">${esc(T.email)}</a>` : "",
-    T.instagram ? `Instagram: <a href="${esc(T.instagram)}">${esc("@" + T.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "").split(/[/?#]/)[0])}</a>` : "",
-    T.facebook ? `Facebook: <a href="${esc(T.facebook)}">${esc(T.facebook.replace(/^https?:\/\//, ""))}</a>` : ""
-  ].filter(Boolean).map((f) => `<li>${f}</li>`).join("");
-  const rutaUrl = "https://www.google.com/maps/dir/?api=1&destination=" + T.ubicacion.lat + "," + T.ubicacion.lng;
-
-  const titulo = (clave, texto, etiqueta, clase) => {
-    const t = (typeof TITULOS !== "undefined" && TITULOS[clave]) || {};
-    if (!t.archivo) return `<${etiqueta}${etiqueta === "h1" ? ' class="titulo"' : ""}>${esc(texto)}</${etiqueta}>`;
-    return `<${etiqueta} class="titulo-h${clase ? " " + clase : ""}"><img class="titulo-img" src="${esc(t.archivo)}" width="${t.ancho}" height="${t.alto}" alt="${esc(texto)}" style="--w:${t.ancho}"></${etiqueta}>`;
-  };
-
-  const C = "#680F0F", K = "#FEF5D1";
-  const medallon = (dentro) => `<svg class="ilus" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="${K}" stroke="${C}" stroke-width="5"/>${dentro}</svg>`;
-  const ILUS = {
-    cecinas: medallon(`<circle cx="100" cy="40" r="11" fill="none" stroke="${C}" stroke-width="4"/><path d="M92 49L82 60M108 49L118 60" fill="none" stroke="${C}" stroke-width="3" stroke-linecap="round"/><path d="M66 68C62 102 78 150 100 160 122 150 138 102 134 68 128 56 72 56 66 68Z" fill="${C}"/>`),
-    embutidos: medallon(`<circle cx="100" cy="38" r="7" fill="none" stroke="${C}" stroke-width="4"/><path d="M64 66C58 112 70 152 100 152 130 152 142 112 136 66" fill="none" stroke="${C}" stroke-width="26" stroke-linecap="round"/>`),
-    vinos: medallon(`<path d="M71 46L83 46 83 60C83 78 92 84 92 100L92 156Q92 162 86 162L68 162Q62 162 62 156L62 100C62 84 71 78 71 60Z" fill="${C}"/>`),
-    mieles: medallon(`<rect x="62" y="64" width="76" height="16" rx="4" fill="${C}"/><rect x="66" y="80" width="68" height="76" rx="14" fill="${C}"/>`),
-    quesos: medallon(`<path d="M50 100L156 92 120 118Z" fill="${K}" stroke="${C}" stroke-width="3" stroke-linejoin="round"/><path d="M50 100L120 118V154L50 136Z" fill="${C}"/>`),
-    conservas: medallon(`<rect x="70" y="58" width="60" height="14" rx="3" fill="${C}"/><path d="M66 76h68v66q0 14-14 14H80q-14 0-14-14z" fill="${C}"/>`),
-    dulces: medallon(`<rect x="58" y="60" width="84" height="84" rx="6" fill="${C}" transform="rotate(-12 100 102)"/>`),
-    "la-chinata": `<img class="ilus" src="img/logo-chinata.png" alt="La Chinata">`
-  };
-
-  function inicio() {
-    const [a, b] = [T.nombre.split(" ").slice(0, 2).join(" "), T.nombre.split(" ").slice(2).join(" ")];
-    return `<div class="portada"><div class="wrap"><img class="logo" src="${logo}" alt="Logo de ${esc(T.nombre)}"><div><div class="cartel"><h1>${nombreImgOscuro ? `<img src="${nombreImgOscuro}" width="358" height="55" alt="${esc(T.nombre)}">` : esc(a) + (b ? "<br>" + esc(b) : "")}</h1><p>${esc(T.lema)}</p></div><div class="intro"><p>${esc(T.intro)}</p><div class="botones"><a class="btn" href="#nuestros-productos">Nuestros productos</a><a class="btn btn-sec" href="#donde-estamos">Dónde estamos</a></div></div></div></div></div>
-    <section><div class="wrap">${titulo("variedades", "Nuestras variedades", "h2")}<p class="sub">${esc(T.subProductos)}</p><ul class="tiles" id="tilesInicio">${V.map((v) => `<li class="tile"><button type="button" data-id="${esc(v.id)}" aria-expanded="false" aria-controls="panelVariedad"><h3>${esc(v.nombre)}</h3><p>${esc(v.resumen)}</p><span>Saber más</span></button></li>`).join("")}</ul></div></section>
-    <section class="nosotros nosotros-home"><div class="wrap"><div>${titulo("nosotros", "Nosotros", "h2")}<p>${esc(T.sobre)}</p><a class="btn" href="#nosotros">Saber más</a></div>${T.fotoTienda ? `<img class="foto" src="${esc(T.fotoTienda)}" alt="Fachada de ${esc(T.nombre)}">` : ""}</div></section>
-    <section><div class="wrap">${titulo("cazurros", "Nuestros cazurros de confianza", "h2")}<p class="sub">${esc(T.subCazurros)}</p><ul class="cazurros">${CAZURROS.map((c) => `<li>${c.foto ? `<img class="cz-foto" src="${esc(c.foto)}" alt="${esc(c.nombre)}" loading="lazy">` : (ILUS[c.categoria] || "")}<h3>${esc(c.nombre)}</h3><p class="marca">${esc(c.marca)}</p><p>${esc(c.detalle)}</p></li>`).join("")}</ul></div></section>
-    <section class="nosotros"><div class="wrap">${titulo("visitanos", "Visítanos", "h2")}<div class="info"><div><h3>${esc(T.direccion)}</h3><ul>${horario()}</ul><a class="btn" href="#donde-estamos">Cómo llegar</a></div><div><h3>Contacto</h3><ul>${contacto()}</ul><a class="btn" href="#ayuda">Ayuda y contacto</a></div></div></div></section>`;
+  const cabecera = $("#cabecera");
+  if (cabecera) {
+    cabecera.innerHTML = `<div class="wrap"><a class="logo-link" href="#inicio"><img class="logo-ico" src="${logo}" alt="">${nombreImg ? `<img class="nombre-img" src="${nombreImg}" width="358" height="55" alt="${esc(T.nombre)}">` : `<strong>${esc(T.nombre)}</strong>`}</a>`
+      + `<nav aria-label="Principal">${menu.map((m) => `<a href="${m[1]}"${m[0] === pagina ? ' aria-current="page"' : ""}>${m[2]}</a>`).join("")}<button type="button" id="carrito-toggle" class="carrito-btn" aria-label="Abrir carrito">Carrito (<span class="carrito-contador" data-cantidad="${cant}">${cant}</span>)</button></nav></div>`;
   }
+  actualizarDrawer();
+}
 
-  function donde() {
-    const u = T.ubicacion, d = 0.006, e = 0.004;
-    const osm = `https://www.openstreetmap.org/export/embed.html?bbox=${u.lng - d},${u.lat - e},${u.lng + d},${u.lat + e}&layer=mapnik&marker=${u.lat},${u.lng}`;
-    const mapa = T.mapaImagen ? `<a href="${rutaUrl}"><img src="${esc(T.mapaImagen)}" alt="Mapa con la ubicación de ${esc(T.nombre)}"></a>` : `<iframe src="${osm}" title="Mapa con la ubicación de ${esc(T.nombre)}" loading="lazy"></iframe>`;
-    const tr = T.transporte, lista = (a) => a.map((x) => `<li>${esc(x.nombre)}<small>${esc(x.detalle)}</small></li>`).join("");
-    return `<section><div class="wrap">${titulo("donde", "Dónde estamos", "h1", "grande")}<p class="sub">${esc(T.direccion)}</p><div class="mapa">${mapa}</div><a class="btn" href="${rutaUrl}">Cómo llegar con Google Maps</a></div></section>
-    <section class="nosotros"><div class="wrap"><div class="info"><div><h3>Horario</h3><ul>${horario()}</ul></div><div><h3>Contacto</h3><ul>${contacto()}</ul></div></div></div></section>
-    <section><div class="wrap"><h2>Cómo llegar</h2><p class="sub">Transporte público cercano.</p><div class="tarjetas"><div><h3>En tren</h3><ul>${lista(tr.tren)}</ul></div><div><h3>En metro</h3><ul>${lista(tr.metro)}</ul></div><div><h3>En autobús</h3><ul class="paradas">${tr.autobus.map((p) => `<li><strong>${esc(p.nombre)}</strong>${p.distancia ? `<small>${esc(p.distancia)}</small>` : ""}<span class="num">Parada ${esc(p.numero)}</span><span class="lin">Líneas: ${esc(p.lineas)}</span></li>`).join("")}</ul></div></div>${tr.nota ? `<p class="nota">${esc(tr.nota)}</p>` : ""}</div></section>`;
-  }
-
-  function productos() {
-    const activa = V.some((v) => v.id === h) ? h : V[0].id;
-    return `<section style="padding-bottom:28px"><div class="wrap" style="display:block">${titulo("productos", "Nuestros productos", "h1", "grande")}<p class="sub">${esc(T.subProductos)}</p></div></section>
-      <nav class="barra-fija" id="barraFija" aria-label="Familias de productos"><div class="wrap">${V.map((v) => `<a href="#${esc(v.id)}" data-fam="${esc(v.id)}"${v.id === activa ? ' aria-current="true"' : ""}>${esc(v.nombre)}</a>`).join("")}</div></nav>
-      <section class="pm-zona" id="zonaProd"><div class="wrap">${zonaFamilia(activa)}</div></section>`;
-  }
-
-  function zonaFamilia(id) {
-    const v = V.find((x) => x.id === id) || V[0];
-    const grupos = (m) => m.grupos || [{ titulo: "", productos: m.productos || [] }];
-    const cuenta = (m) => grupos(m).reduce((n, g) => n + g.productos.length, 0);
-    const lista = (m) => grupos(m).map((g) => `${g.titulo ? `<h4>${esc(g.titulo)}</h4>` : ""}<ul class="pm-chips">${g.productos.map((x) => `<li><a href="#producto/${slug(x)}" class="pm-chip-link">${esc(x)}</a></li>`).join("")}</ul>`).join("");
-    const ms = v.marcas || [];
-    const total = ms.reduce((n, m) => n + cuenta(m), 0), conNombre = ms.filter((m) => m.nombre).length;
-    const filas = ms.map((m, i) => {
-      if (!m.nombre) return `<div class="pm-fila pm-suelta"><div class="pm-cuerpo"><h4>En la despensa</h4>${m.texto ? `<p>${esc(m.texto)}</p>` : ""}${lista(m)}</div></div>`;
-      const abierta = i === ms.findIndex((x) => x.nombre), cid = `pm-${esc(v.id)}-${i}`;
-      return `<div class="pm-fila${abierta ? " abierta" : ""}"><button type="button" class="pm-cab" aria-expanded="${abierta}" aria-controls="${cid}"><span class="pm-nombre"><span class="pm-marca">${esc(m.nombre)}</span>${m.origen ? `<span class="pm-origen">${esc(m.origen)}</span>` : ""}</span><span class="pm-num">${cuenta(m)} ${cuenta(m) === 1 ? "producto" : "productos"}</span><span class="pm-flecha" aria-hidden="true"></span></button><div class="pm-cuerpo" id="${cid}"${abierta ? "" : " hidden"}>${m.texto ? `<p>${esc(m.texto)}</p>` : ""}${lista(m)}</div></div>`;
-    }).join("");
-    const etiqueta = (conNombre ? `${conNombre} ${conNombre === 1 ? "marca" : "marcas"} · ` : "") + `${total} ${total === 1 ? "producto" : "productos"}`;
-    return `<aside class="pm-intro"><div class="pm-intro-cab">${v.imagen ? `<img class="ilus" src="${esc(v.imagen)}" alt="">` : (ILUS[v.id] || "")}<div><h2>${esc(v.nombre)}</h2><span class="pm-cuenta">${etiqueta}</span></div></div><div class="pm-intro-txt">${v.texto.map((t) => `<p>${esc(t)}</p>`).join("")}${v.texto.length > 1 ? `<button type="button" class="pm-mas" aria-expanded="false">Leer más</button>` : ""}</div></aside><div class="pm-acordeon">${filas}</div>`;
-  }
-
-  function nosotros() {
-    const N = NOSOTROS, ps = (a) => a.map((t) => `<p>${esc(t)}</p>`).join("");
-    return `<section><div class="wrap">${titulo("nosotros", "Nosotros", "h1", "grande")}<p class="sub">${esc(T.sobre)}</p>${T.fotoTienda ? `<img class="foto" src="${esc(T.fotoTienda)}" alt="Fachada de ${esc(T.nombre)}">` : ""}</div></section>
-    <section class="nosotros"><div class="wrap historia"><div class="hist-logo"><img src="${logo}" alt="Logo de ${esc(T.nombre)}"></div><div><h2>${esc(N.logo.titulo)}</h2>${ps(N.logo.parrafos)}</div></div></section>
-    <section><div class="wrap"><h2>${esc(N.nombre.titulo)}</h2><div class="texto-ancho">${ps(N.nombre.parrafos)}</div><blockquote class="cita">${esc(N.nombre.cita)}</blockquote><div class="botones" style="margin-top:32px"><a class="btn" href="#nuestros-productos">Nuestros productos</a><a class="btn" href="#donde-estamos">Dónde estamos</a></div></div></section>`;
-  }
-
-  function legal() {
-    const L = LEGAL, tel = esc(T.telefono), mail = esc(T.email), mailA = `<a href="mailto:${mail}">${mail}</a>`;
-    const titular = `${esc(L.titular)}, con NIF ${esc(L.nif)} y domicilio en ${esc(L.domicilio)}`;
-    const bloque = (id, t, html) => `<article class="legal" id="${id}"><h2>${t}</h2>${html}<p class="legal-fecha">Última actualización: ${esc(L.actualizado)}.</p></article>`;
-    return `<section><div class="wrap legal-wrap">${titulo("legal", "Información legal", "h1", "grande")}<p class="sub"><a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Política de privacidad</a> · <a href="#cookies">Cookies</a></p>`
-      + bloque("aviso-legal", "Aviso legal", `<p>Titularidad de ${titular} (${esc(T.nombre)}). Teléfono: ${tel} · ${mailA}.</p>`)
-      + bloque("privacidad", "Política de privacidad", `<p>Solo tratamos los datos que nos envíes para responder a tu consulta.</p>`)
-      + bloque("cookies", "Política de cookies", `<p>Esta web no utiliza cookies propias de análisis ni publicidad.</p>`)
-      + `</div></section>`;
-  }
-
-  function ayuda() {
-    const wa = T.whatsapp ? "https://wa.me/" + T.whatsapp + "?text=" + encodeURIComponent("¡Hola! Os escribo desde la web de " + T.nombre + ". ") : "";
-    const usuarioIg = T.instagram ? "@" + T.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "").split(/[/?#]/)[0] : "";
-    const canales = [
-      wa && ["whatsapp", "WhatsApp", "Escríbenos y te contestamos en cuanto podamos.", wa, "Escribir", true],
-      T.instagram && ["instagram", "Instagram", "Mensaje directo a " + usuarioIg + ".", T.instagram, "Ir a Instagram", true],
-      T.email && ["mail", "Correo electrónico", T.email, "mailto:" + T.email, "Enviar un correo", false],
-      T.telefono && ["tel", "Teléfono", T.telefono + " · en horario de tienda", "tel:" + T.telefono.replace(/\s/g, ""), "Llamar", false]
-    ].filter(Boolean);
-    return `<section><div class="wrap">${titulo("ayuda", "Ayuda", "h1", "grande")}<p class="sub">¿Quieres más información, hacer un encargo o preguntarnos por algún producto?</p><div class="canales">${canales.map((c) => `<a class="canal" href="${esc(c[3])}"${c[5] ? ' target="_blank" rel="noopener"' : ""}><span class="canal-ico">${SVGS[c[0]]}</span><strong>${esc(c[1])}</strong><span class="canal-txt">${esc(c[2])}</span><span class="btn">${esc(c[4])}</span></a>`).join("")}</div><div class="canal-horario"><h3>Horario de la tienda</h3><ul>${horario()}</ul></div></div></section>`;
-  }
-
-  function fichaProducto() {
-    const slugUrl = h.replace(/^producto\//, "");
-    const k = slug(slugUrl);
-    const info = buscarProductoPorSlug(k);
-    const nombre = info ? info.nombre : slugUrl.replace(/-/g, " ");
-    const subtitulo = info ? [info.marca, info.origen].filter(Boolean).join(" · ") : "";
-    const detalleCatalogo = CATALOGO[k] || {};
-    const descripcion = detalleCatalogo.info || (info && info.variedad && info.variedad.resumen) || "Producto seleccionado de nuestra despensa.";
-
-    const waMsg = encodeURIComponent(`Hola, me gustaría consultar disponibilidad o pedir: ${nombre}`);
-    const waHref = T.whatsapp ? "https://wa.me/" + T.whatsapp + "?text=" + waMsg : ""; 
+window.addEventListener("DOMContentLoaded", () => {
+  engancharEventosCarritoGlobales();
+  pintar();
+  actualizarContador();
+});
+window.addEventListener("hashchange", pintar);

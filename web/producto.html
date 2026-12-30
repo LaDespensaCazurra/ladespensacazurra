@@ -27,7 +27,7 @@
 <body>
   <header><a href="index.html">La Despensa Cazurra</a></header>
   <main>
-    <a href="index.html#nuestros-productos">← Volver a los productos</a>
+    <a id="enlace-volver" href="index.html#nuestros-productos">← Volver a los productos</a>
     <p>Carrito: <span id="contador">0</span></p>
     <p id="error" role="alert" hidden></p>
     <article class="producto" id="producto" hidden>
@@ -39,6 +39,7 @@
         <h1 id="nombre"></h1>
         <p id="proveedor"></p>
         <p id="descripcion"></p>
+        <p id="formato" hidden></p>
         <p class="precio" id="precio"></p>
         <button type="button" id="anadir">Añadir al carrito</button>
         <button type="button" id="comprar" disabled>Comprar</button>
@@ -71,11 +72,19 @@
       error.textContent = "Producto no encontrado.";
       error.hidden = false;
     } else {
+      if (producto.categoria) {
+        document.getElementById("enlace-volver").href = `index.html#${encodeURIComponent(producto.categoria)}`;
+      }
       document.title = `${producto.nombre} · La Despensa Cazurra`;
       document.getElementById("producto").hidden = false;
       document.getElementById("nombre").textContent = producto.nombre;
       document.getElementById("proveedor").textContent = producto.proveedor;
       document.getElementById("descripcion").textContent = producto.descripcion;
+      if (producto.formato) {
+        const formato = document.getElementById("formato");
+        formato.textContent = producto.formato;
+        formato.hidden = false;
+      }
       document.getElementById("precio").textContent = producto.precio == null
         ? "Precio pendiente" : new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(producto.precio);
 

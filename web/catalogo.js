@@ -14,12 +14,16 @@ const VARIEDADES_CATALOGO = [
       "La de wagyu, sola y a temperatura ambiente, para notar cómo se funde su grasa."
     ],
     marcas: [
-      { nombre: "Embutidos Palazuelo",
+      {
+        nombre: "Embutidos Palazuelo",
         origen: "Villaquejida (León)",
         texto: "Empresa familiar del sur de León dedicada a la elaboración de embutidos y salazones desde hace generaciones. Cría su propio ganado y elabora de forma artesanal.",
-        productos: ["Cecina de wagyu loncheada", "Cecina de toro de lidia loncheada", "Cecina de vacuno loncheada"] },
-      { nombre: "Cárnicas Marcelo",
-        productos: ["Cecina de Angus"] }
+        productos: ["Cecina de wagyu loncheada", "Cecina de toro de lidia loncheada", "Cecina de vacuno loncheada"]
+      },
+      {
+        nombre: "Cárnicas Marcelo",
+        productos: ["Cecina de Angus"]
+      }
     ]
   },
   {
@@ -38,17 +42,21 @@ const VARIEDADES_CATALOGO = [
       "Costilla, morro y oreja adobados: a la plancha o al horno, bien dorados."
     ],
     marcas: [
-      { nombre: "Embutidos Palazuelo",
+      {
+        nombre: "Embutidos Palazuelo",
         origen: "Villaquejida (León)",
         texto: "Empresa familiar del sur de León dedicada a la elaboración de embutidos y salazones desde hace generaciones. Cría su propio ganado y elabora de forma artesanal.",
         grupos: [
           { titulo: "Chorizo y salchichón", productos: ["Chorizo de herradura dulce", "Chorizo de herradura picante", "Chorizo extra loncheado", "Salchichón loncheado"] },
           { titulo: "Jamón, lomo y panceta", productos: ["Centro de jamón", "Jamón ibérico loncheado", "Jamón serrano reserva", "Lomo curado", "Lomo loncheado", "Panceta curada"] },
           { titulo: "Adobados y especialidades", productos: ["Costilla adobada", "Lengua curada de vaca loncheada", "Callos de búfalo", "Morcilla curada", "Morcilla de ciervo", "Morcilla en tarro"] }
-        ] },
-      { nombre: "Ribera Real",
+        ]
+      },
+      {
+        nombre: "Ribera Real",
         origen: "León",
-        productos: ["Botillo de León"] }
+        productos: ["Botillo de León"]
+      }
     ]
   },
   {
@@ -68,22 +76,30 @@ const VARIEDADES_CATALOGO = [
       "Verdejo, bien frío, con marisco, ensaladas y arroces."
     ],
     marcas: [
-      { nombre: "Pardevalles",
+      {
+        nombre: "Pardevalles",
         origen: "Valdevimbre (León) · D.O. León",
         texto: "Bodega familiar fundada en 1949 por Rafael Alonso y llevada hoy por la segunda y la tercera generación. Fue una de las impulsoras de la D.O. León y trabaja 38 hectáreas de viñedo propio de prieto picudo y albarín. Sus barricas descansan en una cueva de más de 300 años.",
-        productos: ["Pardevalles Albarín 2025 (blanco)"] },
-      { nombre: "Isabelino",
+        productos: ["Pardevalles Albarín 2025 (blanco)"]
+      },
+      {
+        nombre: "Isabelino",
         origen: "Bodega Reina de Castilla · D.O. Rueda",
         texto: "Verdejo de Rueda, elaborado al 100 % con esta uva: un blanco fresco, con buena acidez y muy aromático.",
-        productos: ["Isabelino Verdejo 2025"] },
-      { nombre: "Cuatro Pasos",
+        productos: ["Isabelino Verdejo 2025"]
+      },
+      {
+        nombre: "Cuatro Pasos",
         origen: "Cacabelos (León) · D.O. Bierzo",
         texto: "Proyecto en el Bierzo de Bodegas Martín Códax, conocida por sus albariños de Rías Baixas, con bodega en el centro histórico de Cacabelos. Su tinto, 100 % mencía, nace de viñas de unos 80 años plantadas en suelos de pizarra en cuatro pueblos: Otero, Hornija, Corullón y Valtuille. El nombre viene de unas huellas de oso que aparecieron en una de sus viñas.",
-        productos: ["Cuatro Pasos Mencía (tinto)"] },
-      { nombre: "Los Prietos",
+        productos: ["Cuatro Pasos Mencía (tinto)"]
+      },
+      {
+        nombre: "Los Prietos",
         origen: "Valdevimbre (León)",
         texto: "Destilería fundada en 1944 y llevada por tres generaciones de la misma familia, especializada en aguardientes y licores. Su vermut se elabora con uva prieto picudo de la zona.",
-        productos: ["Aguardiente (40º)", "Licor de hierbas (30º)", "Crema de orujo (15º)", "Licor de café (30º)", "Vermut (15º)"] }
+        productos: ["Aguardiente (40º)", "Licor de hierbas (30º)", "Crema de orujo (15º)", "Licor de café (30º)", "Vermut (15º)"]
+      }
     ]
   },
   {
@@ -99,7 +115,9 @@ const VARIEDADES_CATALOGO = [
       "Sobre tostadas, yogur o requesón.",
       "Para endulzar infusiones."
     ],
-    marcas: [ { nombre: "Miel La Cazurra", origen: "Montaña de León", productos: ["Miel de montaña", "Miel de bosque", "Miel de zarzamora", "Miel multifloral", "Pack de 3 mieles"] } ]
+    marcas: [
+      { nombre: "Miel La Cazurra", origen: "Montaña de León", productos: ["Miel de montaña", "Miel de bosque", "Miel de zarzamora", "Miel multifloral", "Pack de 3 mieles"] }
+    ]
   },
   {
     id: "quesos", nombre: "Quesos", imagen: "",
@@ -116,14 +134,18 @@ const VARIEDADES_CATALOGO = [
       "Queso en aceite: de aperitivo, con pan para mojar el aceite."
     ],
     marcas: [
-      { nombre: "Zarandiel",
+      {
+        nombre: "Zarandiel",
         origen: "Valle del Curueño (León)",
         texto: "Quesería artesana que desde 2015 elabora sus quesos solo con la leche de su propio rebaño de ovejas. Fue pionera en León con los quesos de oveja de pasta blanda y corteza de Penicillium, al estilo del camembert y el brie, que normalmente se hacen con leche de vaca o de cabra.",
-        productos: ["Queso Curueño (pata de mulo) mantecoso", "Queso Llágano cremoso de oveja", "Queso semicurado de oveja", "Crema de queso de oveja"] },
-      { nombre: "Marqués de Mendiola",
+        productos: ["Queso Curueño (pata de mulo) mantecoso", "Queso Llágano cremoso de oveja", "Queso semicurado de oveja", "Crema de queso de oveja"]
+      },
+      {
+        nombre: "Marqués de Mendiola",
         origen: "Ciempozuelos (Madrid)",
         texto: "Quesería artesana de una finca familiar en el Parque Regional del Sureste, que elabora sus quesos con la leche de su propio rebaño de ovejas y acumula numerosos premios.",
-        productos: ["Queso añejo artesano de oveja", "Queso curado en manteca ibérica", "Queso curado con aceite de oliva virgen extra", "Queso tierno con trufa", "Queso tierno con pistachos", "Queso tierno con ajo negro"] }
+        productos: ["Queso añejo artesano de oveja", "Queso curado en manteca ibérica", "Queso curado con aceite de oliva virgen extra", "Queso tierno con trufa", "Queso tierno con pistachos", "Queso tierno con ajo negro"]
+      }
     ]
   },
   {
@@ -141,18 +163,22 @@ const VARIEDADES_CATALOGO = [
       "Cocido, garbanzos y caldereta: calentar y listo, como recién hechos."
     ],
     marcas: [
-      { nombre: "La Huerta del Fresno",
+      {
+        nombre: "La Huerta del Fresno",
         origen: "Fresno de la Vega (León)",
         texto: "Empresa familiar de Fresno de la Vega, el pueblo al que llaman «el huerto de León», famoso por su pimiento morrón. Cultiva sus propias fincas y elabora conservas de forma artesana, sin aditivos artificiales, envasadas y etiquetadas a mano. En 2022 fue elegida Productor Leonés del año por la Academia Leonesa de Gastronomía.",
         grupos: [
           { titulo: "Verduras", productos: ["Pimiento Entrecallao", "Pimiento morrón asado", "Escalivada tradicional", "Pisto de verduras casero", "Puerro al natural", "Tacos de puerro en vinagreta silvestre"] },
           { titulo: "Salsas y cremas", productos: ["Tomate frito natural", "Tomate natural triturado", "Salsa picante La Fragua", "Crema de puerro, calabacín y manzana", "Crema de calabaza, zanahoria y jengibre"] },
           { titulo: "Platos de cuchara", productos: ["Cocido tradicional leonés", "Lentejas terracampinas", "Garbanzos con setas"] }
-        ] },
-      { nombre: "Tu Ternera en Casa",
+        ]
+      },
+      {
+        nombre: "Tu Ternera en Casa",
         origen: "Montaña leonesa",
         texto: "Aída y David son ganaderos: crían terneros de raza Parda de Montaña en extensivo en la montaña leonesa y con su carne cocinan platos tradicionales en conserva.",
-        productos: ["Caldereta de ternera tradicional", "Albóndigas de ternera en salsa de verduras", "Albóndigas de ternera en salsa de tomate"] }
+        productos: ["Caldereta de ternera tradicional", "Albóndigas de ternera en salsa de verduras", "Albóndigas de ternera en salsa de tomate"]
+      }
     ]
   },
   {
@@ -169,10 +195,12 @@ const VARIEDADES_CATALOGO = [
       "El chocolate a la taza, bien espeso, con churros o picatostes."
     ],
     marcas: [
-      { nombre: "Chocolates Santocildes",
+      {
+        nombre: "Chocolates Santocildes",
         origen: "Castrocontrigo (León)",
         texto: "Familia de chocolateros con más de cien años de historia, que va ya por la quinta generación. Elaboran su chocolate de forma natural y sin aditivos, y su chocolate negro del 80 % es uno de los más reconocidos.",
-        productos: ["Chocolate negro 80 % con almendras", "Chocolate negro 80 % con miel", "Chocolate negro 75 % con frutos rojos", "Chocolate extrafino con leche y almendras enteras", "Chocolate 3 sabores", "Chocolate a la taza familiar", "Turrón de leche"] }
+        productos: ["Chocolate negro 80 % con almendras", "Chocolate negro 80 % con miel", "Chocolate negro 75 % con frutos rojos", "Chocolate extrafino con leche y almendras enteras", "Chocolate 3 sabores", "Chocolate a la taza familiar", "Turrón de leche"]
+      }
     ]
   },
   {
@@ -191,7 +219,8 @@ const VARIEDADES_CATALOGO = [
       "Patés y cremas: untados en regañás, como aperitivo."
     ],
     marcas: [
-      { nombre: "La Chinata",
+      {
+        nombre: "La Chinata",
         origen: "Plasencia (Cáceres)",
         grupos: [
           { titulo: "Aceites, vinagres y condimentos", productos: ["Biberón de AOVE rojo", "Biberón de AOVE verde", "Biberón de AOVE amarillo", "Aceite de oliva virgen extra, botella cuadrada", "Aceite de oliva virgen extra, botella de vidrio", "Aceite de oliva virgen extra Manzanilla Cacereña", "Vinagre de Jerez", "Crema balsámica con sabor a higo", "Condimento de vinagre balsámico con higo", "Condimento de vinagre balsámico con miel", "Condimento de trufa", "Condimento de boletus edulis", "Condimento de romero y pimienta", "Escamas de pimentón dulce", "Molinillo de sal rosa del Himalaya", "Pack de sales condimentadas", "Mayonesa de trufa"] },
@@ -200,71 +229,417 @@ const VARIEDADES_CATALOGO = [
           { titulo: "Dulces y mieles", productos: ["Polvorones de almendra", "Polvorones de pistacho", "Galletas de chocolate con AOVE", "Miel de azahar", "Miel de romero"] },
           { titulo: "Cosmética natural", productos: ["Sérum facial regenerador antioxidante", "Crema hidronutritiva facial 24 h", "Crema regeneradora intensiva", "Crema facial nutritiva CBD", "Contorno de ojos CBD", "Aceite calmante CBD", "Aceite reparador de noche", "Aceite milagroso", "Bálsamo desmaquillante rostro y ojos", "Mascarilla facial hidratante reparadora", "Crema hidratante de miel", "Gel de baño de miel", "Aceite gel de baño de higo", "Champú suave Natural Edition", "Bálsamo labial de cereza", "Bálsamo reparador de labios y nariz", "Jabón de manos exfoliante Botánica", "Jabón al aceite de oliva", "Jabón al aceite de oliva plisado", "Pack de 4 jabones artesanos"] },
           { titulo: "Cestas y lotes", productos: ["Box S Campo", "Cesta S Picoteo", "Cesta M Selección", "Cesta cosmética de miel"] }
-        ] }
+        ]
+      }
     ]
   }
 ];
 
 const IMAGENES_CATALOGO = {
-  "Cecina de wagyu loncheada": "img/cecina_wagyu.jpg",
+  "Aceite calmante CBD": "img/aceite_cbd.png",
+  "Aceite de oliva virgen extra, botella cuadrada": "img/aceite_cuadrado.png", 
+  "Aceite de oliva virgen extra Manzanilla Cacereña": "img/aceite_mazanilla.png",
+  "Aceite de oliva virgen extra, botella de vidrio": "img/aceite_normal.png",
+  "Aceite gel de baño de higo": "img/aceite_gel_higo.png",
+  "Aceite milagroso": "img/milagroso.png",
+  "Aceite reparador de noche": "img/aceite_noche.png",
+  "Aceituna Campo Real": "img/campo_real.png",
+  "Aceituna gordal rellena de jalapeño": "img/gordal_jalapeno.png",
+  "Aceituna manzanilla partida al pimentón": "img/aceituna_manzanilla.png",
+  "Aguardiente (40º)": "img/aguardiente.png",
+  "Albóndigas de ternera en salsa de tomate": "",
+  "Albóndigas de ternera en salsa de verduras": "",
+  "Bálsamo desmaquillante rostro y ojos": "img/desmaquillante.png",
+  "Bálsamo labial de cereza": "img/balsamo_cereza.png",
+  "Bálsamo reparador de labios y nariz": "img/balsamo_reparador.png",
+  "Biberón de AOVE amarillo": "img/biberon_amarillo.png",
+  "Biberón de AOVE rojo": "img/biberon_rojo.png",
+  "Biberón de AOVE verde": "img/biberon_verde.png",
+  "Botillo de León": "img/botillo_leon.png",
+  "Box S Campo": "img/box_s_campo.png",
+  "Caldereta de ternera tradicional": "",
+  "Callos de búfalo": "img/callos_bufalo.jpg",
+  "Carrilleras de cerdo": "img/carrilleras.png",
+  "Cebolla caramelizada al vinagre de Jerez": "img/cebolla_caramelizada.png",
+  "Cecina de Angus": "img/cecina_angus.png",
   "Cecina de toro de lidia loncheada": "img/cecina_toro_lidia.png",
   "Cecina de vacuno loncheada": "img/cecina_vacuno.jpg",
-  "Cecina de Angus": "img/cecina_angus.png",
+  "Cecina de wagyu loncheada": "img/cecina_wagyu.jpg",
+  "Centro de jamón": "img/centro_jamon.png",
+  "Cesta cosmética de miel": "img/cesta_miel.png",
+  "Cesta M Selección": "img/cesta_m_seleccion.png",
+  "Cesta S Picoteo": "img/cesta_s_picoteo.png",
+  "Champú suave Natural Edition": "img/champu.png",
+  "Chocolate 3 sabores": "img/3_chocolates.png",
+  "Chocolate a la taza familiar": "img/chocolate_taza.png",
+  "Chocolate extrafino con leche y almendras enteras": "img/extrafino_leche_almendras.png",
+  "Chocolate negro 75 % con frutos rojos": "img/negro_frutos_rojos.png",
+  "Chocolate negro 80 % con almendras": "img/negro_almendras.png",
+  "Chocolate negro 80 % con miel": "img/negro_miel.png",
   "Chorizo de herradura dulce": "img/chorizo_herradura_dulce.png",
   "Chorizo de herradura picante": "img/chorizo_picante_herradura.png",
   "Chorizo extra loncheado": "img/sobre_chorizo.png",
-  "Salchichón loncheado": "img/salchichon_sobre.png",
-  "Centro de jamón": "img/centro_jamon.png",
+  "Cocido tradicional leonés": "img/cocido.png",
+  "Condimento de boletus edulis": "img/condimento_boletus.png",
+  "Condimento de romero y pimienta": "img/romero_pimienta.png",
+  "Condimento de trufa": "img/condimento_trufa.png",
+  "Condimento de vinagre balsámico con higo": "img/vinagre_higo.png",
+  "Condimento de vinagre balsámico con miel": "img/vinagre_miel.png",
+  "Contorno de ojos CBD": "img/contorno_cbd.png",
+  "Costilla adobada": "img/costilla_adobada.png",
+  "Crema balsámica con sabor a higo": "img/crema_higo.png",
+  "Crema de boletus y trufa": "img/crema_boletus.png",
+  "Crema de calabaza, zanahoria y jengibre": "img/crema_calabaza.png",
+  "Crema de orujo (15º)": "img/crema_orujo.png",
+  "Crema de pimientos y aceitunas": "img/crema_pimientos.png",
+  "Crema de puerro, calabacín y manzana": "img/crema_puerro.png",
+  "Crema de queso de oveja": "img/crema_queso.png",
+  "Crema de queso Torta Extremeña": "img/crema_queso_torta.png",
+  "Crema facial nutritiva CBD": "img/crema_cbd.png",
+  "Crema hidratante de miel": "img/crema_miel_360.png",
+  "Crema hidronutritiva facial 24 h": "img/crema_hidronutritiva.png",
+  "Crema regeneradora intensiva": "img/crema_regeneradora.png",
+  "Cuatro Pasos Mencía (tinto)": "img/cuatro_pasos.png",
+  "Escalivada tradicional": "img/escalivada.png",
+  "Escamas de pimentón dulce": "img/escamas_pimenton.png",
+  "Galletas de chocolate con AOVE": "img/galletas.png",
+  "Garbanzos con setas": "img/garbanzos.png",
+  "Gel de baño de miel": "img/gel_bano_miel.png",
+  "Isabelino Verdejo 2025": "img/isabelino_verdejo.png",
+  "Jabón al aceite de oliva": "img/jabon_aceite.png",
+  "Jabón al aceite de oliva plisado": "img/jabon_plisado.png",
+  "Jabón de manos exfoliante Botánica": "img/jaboon_manos.png",
   "Jamón ibérico loncheado": "img/sobre_jamon_iberico.jpg",
   "Jamón serrano reserva": "img/sobre_jamon_serrano_reserva.jpg",
+  "Lengua curada de vaca loncheada": "img/sobre_lengua_vaca.png",
+  "Lentejas terracampinas": "img/lentejas.png",
+  "Licor de café (30º)": "img/licor_cafe.png",
+  "Licor de hierbas (30º)": "img/licor_hierbas.png",
   "Lomo curado": "img/lomo_curado.png",
   "Lomo loncheado": "img/sobre_lomo.png",
-  "Panceta curada": "img/panceta_curada.png",
-  "Costilla adobada": "img/costilla_adobada.png",
-  "Lengua curada de vaca loncheada": "img/sobre_lengua_vaca.png",
-  "Callos de búfalo": "img/callos_bufalo.jpg",
+  "Mascarilla facial hidratante reparadora": "img/mascarilla.png",
+  "Mayonesa de trufa": "img/mayonesa.png",
+  "Mermelada de mango con cava": "img/mermelada_mango.png",
+  "Mermelada de manzana con canela": "img/mermelada_manzana.png",
+  "Mermelada de pimiento asado": "img/mermelada_pimiento.png",
+  "Miel de azahar": "img/miel_azahar.png",
+  "Miel de bosque": "img/miel_bosque.png",
+  "Miel de montaña": "img/miel_montana.png",
+  "Miel de romero": "img/miel _romero.png",
+  "Miel de zarzamora": "img/miel_zarzamora.png",
+  "Miel multifloral": "img/miel_multifloral.png",
+  "Molinillo de sal rosa del Himalaya": "img/sal_himalaya.png",
   "Morcilla curada": "img/morcilla_curada.png",
   "Morcilla de ciervo": "img/morcilla_ciervo.png",
-  "Botillo de León": "img/botillo_leon.png"
+  "Morcilla en tarro": "img/morcilla_tarro.png",
+  "Morcilla patatera": "img/morcilla_patatera.png",
+  "Pack de 3 cremas de queso": "img/pack_3_quesos.png",
+  "Pack de 3 mieles": "img/pack_mieles.png",
+  "Pack de 4 jabones artesanos": "img/pack_jabones.png",
+  "Pack de sales condimentadas": "img/pack_sal.png",
+  "Panceta curada": "img/panceta_curada.png",
+  "Pardevalles Albarín 2025 (blanco)": "img/pardevalles_alvarin.png",
+  "Paté de bonito con piquillos": "img/pate_bonito.png",
+  "Paté de ciervo al Pedro Ximénez": "img/pate_ciervo.png",
+  "Paté de faisán con trufas": "img/pate_faisan.png",
+  "Paté de ibérico con cerezas": "img/pate_iberico_cerezas.png",
+  "Paté de langosta": "img/pate_langosta.png",
+  "Paté de morcilla con piñones": "img/pate_morcilla.png",
+  "Paté de pulpo a la gallega": "img/pate_pulpo.png",
+  "Paté de secreto ibérico": "img/pate_secreto.png",
+  "Paté ibérico al pimentón con AOVE": "img/pate_iberico_pimenton.png",
+  "Pesto": "img/pesto.png",
+  "Pimiento Entrecallao": "img/pimiento_callao.png",
+  "Pimiento morrón asado": "img/pimiento_morron.png",
+  "Pimientos rellenos de jamón": "img/pimientos_rellenos.png",
+  "Piparras con AOVE": "img/piparras.png",
+  "Pisto de verduras casero": "img/pisto_verduras.png",
+  "Polvorones de almendra": "img/polvorones_almendra.png",
+  "Polvorones de pistacho": "img/polvorones_pistacho.png",
+  "Puerro al natural": "img/puerros_natural.png",
+  "Queso añejo artesano de oveja": "img/mendola_anejo.png",
+  "Queso curado con aceite de oliva virgen extra": "img/mendola_aceite_oliva.png",
+  "Queso curado en manteca ibérica": "img/mendola_manteca_iberica.png",
+  "Queso Curueño (pata de mulo) mantecoso": "img/pata_mulo.png",
+  "Queso de oveja con aceite": "img/queso_oveja.png",
+  "Queso Llágano cremoso de oveja": "img/llagano_cremoso.png",
+  "Queso semicurado de oveja": "img/semicurado.png",
+  "Queso tierno con ajo negro": "img/mendola_ajo_negro.png",
+  "Queso tierno con pistachos": "img/mendola_pistacho.png",
+  "Queso tierno con trufa": "img/mendola_trufa.png",
+  "Regañás con AOVE": "img/reganas.png",
+  "Salchichón loncheado": "img/salchichon_sobre.png",
+  "Salsa picante La Fragua": "img/fragua_picante.png",
+  "Sérum facial regenerador antioxidante": "img/serum.png",
+  "Tacos de puerro en vinagreta silvestre": "img/tacos_puerro.png",
+  "Tomate frito natural": "img/tomate_frito_natural.png",
+  "Tomate natural triturado": "img/tomate_triturado.png",
+  "Turrón de leche": "",
+  "Vermut (15º)": "img/vermut.png",
+  "Vinagre de higo": "img/vinagre_higo.png",
+  "Vinagre de Jerez": "img/vinagre.png",
+  "Vino Habla de ti": "img/vino_habla_ti.png", 
+  "Vino impresiones blanco": "img/vino_impresiones_blanco.png", 
+  "Vino impresiones tinto": "img/vino_impresiones_tinto.png" 
 };
 
-const slugCatalogo = texto => texto.toLowerCase().normalize("NFD")
+const ALIAS_SLUG_CATALOGO = {
+  "cecina-wagyu-loncheada": "cecina-wagyu",
+  "cecina-toro-de-lidia-loncheada": "cecina-toro-lidia",
+  "cecina-de-vacuno-loncheada": "cecina-vacuno",
+  "cecina-de-angus": "cecina-angus",
+  "chorizo-de-herradura-dulce": "chorizo-herradura-dulce",
+  "chorizo-de-herradura-picante": "chorizo-herradura-picante",
+  "chorizo-extra-loncheado": "chorizo-extra",
+  "salchichon-loncheado": "salchichon",
+  "jamon-iberico-loncheado": "jamon-iberico",
+  "jamon-serrano-reserva": "jamon-serrano",
+  "lomo-loncheado": "lomo",
+  "panceta-curada": "panceta",
+  "lengua-curada-de-vaca-loncheada": "lengua-vaca",
+  "callos-de-bufalo": "callos-bufalo",
+  "botillo-de-leon": "botillo",
+  "pardevalles-albarin-2025-blanco": "pardevalles"
+};
+
+const PRECIOS_Y_STOCK = {
+  "cecina-de-wagyu-loncheada": { formato: "50 g", precio: 8.99, agotado: false },
+  "cecina-de-toro-de-lidia-loncheada": { formato: "100 g", precio: 8.99, agotado: false },
+  "cecina-de-vacuno-loncheada": { formato: "100 g", precio: 8.5, agotado: false },
+  "cecina-de-angus": { formato: "100 g", precio: 8.9, agotado: false },
+  "chorizo-de-herradura-dulce": { formato: "500 g aprox.", precio: 8.99, agotado: false },
+  "chorizo-de-herradura-picante": { formato: "500 g", precio: 8.99, agotado: false },
+  "chorizo-extra-loncheado": { formato: "100 g", precio: 6.5, agotado: false },
+  "salchichon-loncheado": { formato: "100 g", precio: 6.5, agotado: false },
+  "centro-de-jamon": { formato: "780 g aprox.", precio: 16.99, agotado: false },
+  "jamon-iberico-loncheado": { formato: "100 g", precio: 8.99, agotado: false },
+  "jamon-serrano-reserva": { formato: "100 g", precio: 8.4, agotado: false },
+  "lomo-curado": { formato: "540 g", precio: 12.6, agotado: false },
+  "lomo-loncheado": { formato: "100 g", precio: 7.5, agotado: false },
+  "panceta-curada": { formato: "390 g", precio: 5.99, agotado: false },
+  "costilla-adobada": { formato: "500 g", precio: 5.8, agotado: true },
+  "lengua-curada-de-vaca-loncheada": { formato: "100 g", precio: 9.99, agotado: false },
+  "callos-de-bufalo": { formato: "580 g aprox.", precio: 7.99, agotado: false },
+  "morcilla-curada": { formato: "600 g", precio: 6.75, agotado: false },
+  "morcilla-de-ciervo": { formato: "265 g aprox.", precio: 5.6, agotado: false },
+  "morcilla-en-tarro": { formato: "300 g", precio: 7.5, agotado: false },
+  "botillo-de-leon": { formato: "1 kg aprox.", precio: 9.15, agotado: false },
+  "pardevalles-albarin-2025-blanco": { formato: "", precio: 10.99, agotado: false },
+  "isabelino-verdejo-2025": { formato: "", precio: 7.5, agotado: false },
+  "cuatro-pasos-mencia-tinto": { formato: "", precio: 8.7, agotado: false },
+  "aguardiente-40": { formato: "", precio: 11.5, agotado: false },
+  "licor-de-hierbas-30": { formato: "", precio: 11.99, agotado: false },
+  "crema-de-orujo-15": { formato: "", precio: 11.99, agotado: false },
+  "licor-de-cafe-30": { formato: "", precio: 10.99, agotado: false },
+  "vermut-15": { formato: "", precio: 11.5, agotado: false },
+  "miel-de-montana": { formato: "440 g", precio: 7.6, agotado: false },
+  "miel-de-bosque": { formato: "440 g", precio: 7.6, agotado: false },
+  "miel-de-zarzamora": { formato: "", precio: 8.2, agotado: false },
+  "miel-multifloral": { formato: "950 g", precio: 12.99, agotado: false },
+  "pack-de-3-mieles": { formato: "40 g/ud", precio: 8.7, agotado: false },
+  "queso-curueno-pata-de-mulo-mantecoso": { formato: "300 g aprox.", precio: 8.5, agotado: false },
+  "queso-llagano-cremoso-de-oveja": { formato: "580 g aprox.", precio: 7.99, agotado: false },
+  "queso-semicurado-de-oveja": { formato: "580 g aprox.", precio: 11.99, agotado: false },
+  "crema-de-queso-de-oveja": { formato: "200 g", precio: 5.99, agotado: true },
+  "queso-anejo-artesano-de-oveja": { formato: "240 g aprox.", precio: 9.5, agotado: false },
+  "queso-curado-en-manteca-iberica": { formato: "250 g aprox.", precio: 9.7, agotado: false },
+  "queso-curado-con-aceite-de-oliva-virgen-extra": { formato: "240 g aprox.", precio: 9.7, agotado: false },
+  "queso-tierno-con-trufa": { formato: "250 g aprox.", precio: 9.5, agotado: false },
+  "queso-tierno-con-pistachos": { formato: "250 g aprox.", precio: 10.99, agotado: false },
+  "queso-tierno-con-ajo-negro": { formato: "250 g aprox.", precio: 11.99, agotado: false },
+  "pimiento-entrecallao": { formato: "660 g", precio: 8.99, agotado: false },
+  "pimiento-morron-asado": { formato: "290 g", precio: 8.1, agotado: false },
+  "escalivada-tradicional": { formato: "290 g", precio: 8.1, agotado: false },
+  "pisto-de-verduras-casero": { formato: "290 g", precio: 6.5, agotado: false },
+  "puerro-al-natural": { formato: "660 g", precio: 7.99, agotado: false },
+  "tacos-de-puerro-en-vinagreta-silvestre": { formato: "660 g", precio: 6.99, agotado: false },
+  "tomate-frito-natural": { formato: "290 g", precio: 4.99, agotado: false },
+  "tomate-natural-triturado": { formato: "290 g", precio: 4.5, agotado: false },
+  "salsa-picante-la-fragua": { formato: "100 ml", precio: 7.5, agotado: false },
+  "crema-de-puerro-calabacin-y-manzana": { formato: "1 L", precio: 6.99, agotado: false },
+  "crema-de-calabaza-zanahoria-y-jengibre": { formato: "1 L", precio: 6.99, agotado: false },
+  "cocido-tradicional-leones": { formato: "", precio: 9.99, agotado: false },
+  "lentejas-terracampinas": { formato: "340 g", precio: 4.7, agotado: false },
+  "garbanzos-con-setas": { formato: "340 g", precio: 5.5, agotado: false },
+  "chocolate-negro-80-con-almendras": { formato: "200 g", precio: 7.5, agotado: false },
+  "chocolate-negro-80-con-miel": { formato: "200 g", precio: 7.5, agotado: false },
+  "chocolate-negro-75-con-frutos-rojos": { formato: "150 g", precio: 6.99, agotado: false },
+  "chocolate-extrafino-con-leche-y-almendras-enteras": { formato: "200 g", precio: 7.5, agotado: false },
+  "chocolate-3-sabores": { formato: "200 g", precio: 7.5, agotado: false },
+  "chocolate-a-la-taza-familiar": { formato: "300 g", precio: 6.6, agotado: false },
+  "biberon-de-aove-rojo": { formato: "300 ml", precio: 5.2, agotado: false },
+  "biberon-de-aove-verde": { formato: "300 ml", precio: 5.25, agotado: false },
+  "biberon-de-aove-amarillo": { formato: "300 ml", precio: 4.99, agotado: false },
+  "aceite-de-oliva-virgen-extra-botella-cuadrada": { formato: "100 ml", precio: 2.4, agotado: false },
+  "aceite-de-oliva-virgen-extra-botella-de-vidrio": { formato: "250 ml", precio: 3.5, agotado: false },
+  "aceite-de-oliva-virgen-extra-manzanilla-cacerena": { formato: "250 ml", precio: 5.7, agotado: false },
+  "vinagre-de-jerez": { formato: "250 ml", precio: 3.2, agotado: false },
+  "crema-balsamica-con-sabor-a-higo": { formato: "150 ml", precio: 3.99, agotado: false },
+  "condimento-de-vinagre-balsamico-con-higo": { formato: "250 ml", precio: 3.99, agotado: false },
+  "condimento-de-vinagre-balsamico-con-miel": { formato: "250 ml", precio: 3.99, agotado: false },
+  "condimento-de-trufa": { formato: "250 ml", precio: 6.99, agotado: false },
+  "condimento-de-boletus-edulis": { formato: "250 ml", precio: 3.99, agotado: false },
+  "condimento-de-romero-y-pimienta": { formato: "250 ml", precio: 7.99, agotado: false },
+  "escamas-de-pimenton-dulce": { formato: "25 g", precio: 3.5, agotado: false },
+  "molinillo-de-sal-rosa-del-himalaya": { formato: "100 g", precio: 3.5, agotado: false },
+  "pack-de-sales-condimentadas": { formato: "60 g", precio: 6.99, agotado: false },
+  "mayonesa-de-trufa": { formato: "115 g", precio: 5.99, agotado: false },
+  "crema-de-boletus-y-trufa": { formato: "180 g", precio: 5.1, agotado: false },
+  "crema-de-pimientos-y-aceitunas": { formato: "180 g", precio: 3.99, agotado: false },
+  "crema-de-queso-torta-extremena": { formato: "120 g", precio: 3.99, agotado: false },
+  "pack-de-3-cremas-de-queso": { formato: "", precio: 10.7, agotado: false },
+  "pesto": { formato: "180 g", precio: 4.75, agotado: false },
+  "pate-de-ciervo-al-pedro-ximenez": { formato: "120 g", precio: 3.6, agotado: false },
+  "pate-de-faisan-con-trufas": { formato: "120 g", precio: 3.6, agotado: false },
+  "pate-de-iberico-con-cerezas": { formato: "120 g", precio: 3.8, agotado: false },
+  "pate-iberico-al-pimenton-con-aove": { formato: "120 g", precio: 3.5, agotado: false },
+  "pate-de-secreto-iberico": { formato: "120 g", precio: 3.5, agotado: false },
+  "pate-de-morcilla-con-pinones": { formato: "120 g", precio: 3.5, agotado: false },
+  "pate-de-langosta": { formato: "120 g", precio: 3.5, agotado: false },
+  "pate-de-bonito-con-piquillos": { formato: "120 g", precio: 3.5, agotado: false },
+  "pate-de-pulpo-a-la-gallega": { formato: "120 g", precio: 3.5, agotado: false },
+  "aceituna-campo-real": { formato: "325 g", precio: 4.99, agotado: false },
+  "aceituna-manzanilla-partida-al-pimenton": { formato: "200 g", precio: 4.99, agotado: false },
+  "aceituna-gordal-rellena-de-jalapeno": { formato: "180 g", precio: 5.5, agotado: false },
+  "piparras-con-aove": { formato: "345 g", precio: 4.99, agotado: false },
+  "pimientos-rellenos-de-jamon": { formato: "300 g", precio: 7.99, agotado: false },
+  "carrilleras-de-cerdo": { formato: "300 g", precio: 9.9, agotado: false },
+  "morcilla-patatera": { formato: "280 g", precio: 5.4, agotado: false },
+  "queso-de-oveja-con-aceite": { formato: "200 g", precio: 9.8, agotado: false },
+  "cebolla-caramelizada-al-vinagre-de-jerez": { formato: "220 g", precio: 4.7, agotado: false },
+  "mermelada-de-pimiento-asado": { formato: "250 g", precio: 5.99, agotado: false },
+  "mermelada-de-manzana-con-canela": { formato: "210 g", precio: 5.99, agotado: false },
+  "mermelada-de-mango-con-cava": { formato: "210 g", precio: 5.99, agotado: false },
+  "reganas-con-aove": { formato: "125 g", precio: 1.99, agotado: false },
+  "polvorones-de-almendra": { formato: "320 g", precio: 5.99, agotado: false },
+  "polvorones-de-pistacho": { formato: "320 g", precio: 6.7, agotado: false },
+  "galletas-de-chocolate-con-aove": { formato: "140 g", precio: 5.99, agotado: false },
+  "miel-de-azahar": { formato: "300 g", precio: 5.5, agotado: false },
+  "miel-de-romero": { formato: "300 g", precio: 5.5, agotado: false },
+  "serum-facial-regenerador-antioxidante": { formato: "30 ml", precio: 11.2, agotado: false },
+  "crema-hidronutritiva-facial-24-h": { formato: "50 ml", precio: 10.99, agotado: false },
+  "crema-regeneradora-intensiva": { formato: "250 ml", precio: 19.9, agotado: false },
+  "crema-facial-nutritiva-cbd": { formato: "50 ml", precio: 16.99, agotado: false },
+  "contorno-de-ojos-cbd": { formato: "20 ml", precio: 10.7, agotado: false },
+  "aceite-calmante-cbd": { formato: "10 ml", precio: 15.99, agotado: false },
+  "aceite-reparador-de-noche": { formato: "50 ml", precio: 12.9, agotado: false },
+  "aceite-milagroso": { formato: "60 ml", precio: 14.99, agotado: false },
+  "balsamo-desmaquillante-rostro-y-ojos": { formato: "85 g", precio: 10.6, agotado: false },
+  "mascarilla-facial-hidratante-reparadora": { formato: "40 ml", precio: 4.8, agotado: false },
+  "crema-hidratante-de-miel": { formato: "360 ml", precio: 6.5, agotado: false },
+  "gel-de-bano-de-miel": { formato: "500 ml", precio: 5.99, agotado: false },
+  "aceite-gel-de-bano-de-higo": { formato: "250 ml", precio: 7.5, agotado: false },
+  "champu-suave-natural-edition": { formato: "250 ml", precio: 5.2, agotado: false },
+  "balsamo-labial-de-cereza": { formato: "10 g", precio: 4.9, agotado: false },
+  "balsamo-reparador-de-labios-y-nariz": { formato: "15 ml", precio: 3.99, agotado: false },
+  "jabon-de-manos-exfoliante-botanica": { formato: "500 ml", precio: 15.9, agotado: false },
+  "jabon-al-aceite-de-oliva": { formato: "300 g", precio: 3.5, agotado: false },
+  "jabon-al-aceite-de-oliva-plisado": { formato: "20 g", precio: 1, agotado: false },
+  "pack-de-4-jabones-artesanos": { formato: "160 g", precio: 5.8, agotado: false },
+  "box-s-campo": { formato: "", precio: 25.2, agotado: false },
+  "cesta-s-picoteo": { formato: "", precio: 29.6, agotado: false },
+  "cesta-m-seleccion": { formato: "", precio: 35.65, agotado: false },
+  "cesta-cosmetica-de-miel": { formato: "", precio: 24.7, agotado: false }
+};
+
+const REGLAS_IMAGEN = [
+  { match: /chorizo.*loncheado/, img: "img/sobre_chorizo.png" },
+  { match: /salchichon.*loncheado/, img: "img/salchichon_sobre.png" },
+  { match: /lomo.*loncheado/, img: "img/sobre_lomo.png" },
+  { match: /pardevalles/, img: "img/pardevalles_alvarin.png" },
+  { match: /pate\b/, img: "" },
+  { match: /balsamo|serum|contorno|crema facial|champu|mascarilla|gel de bano|jabon|cosmetica/, img: "" },
+  { match: /aceituna|piparras|reganas|mermelada|cebolla caramelizada/, img: "" },
+  { match: /cesta|box s/, img: "" }
+];
+
+const RESUMEN_FAMILIA = {
+  cecinas: "Curación tradicional con el carácter de la despensa leonesa.",
+  embutidos: "Elaboración chacinera tradicional, ideal para tabla o cocina.",
+  vinos: "Selección de bodega para acompañar carnes, quesos y aperitivos.",
+  mieles: "Miel de origen natural, pensada para quesos, tostadas o infusiones.",
+  quesos: "Queso artesano de sabor marcado, mejor a temperatura ambiente.",
+  conservas: "Listo para abrir o calentar y resolver una comida sin complicaciones.",
+  dulces: "Dulce de obrador para sobremesa, café o lote de regalo.",
+  "la-chinata": "Especialidad de La Chinata (Plasencia) para despensa, aperitivo o cuidado personal."
+};
+
+const slugCatalogo = texto => String(texto || "")
+  .toLowerCase()
+  .normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "")
   .replace(/\s+/g, "-")
   .replace(/[^a-z0-9-]/g, "")
   .replace(/-+/g, "-")
   .replace(/^-|-$/g, "");
 
+function normalizarTextoCatalogo(txt) {
+  return String(txt || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function resolverImagenProducto(nombre, slugId) {
+  if (nombre && Object.prototype.hasOwnProperty.call(IMAGENES_CATALOGO, nombre)) return IMAGENES_CATALOGO[nombre];
+  if (slugId && ALIAS_SLUG_CATALOGO[slugId]) {
+    const alias = ALIAS_SLUG_CATALOGO[slugId];
+    if (IMAGENES_CATALOGO[alias]) return IMAGENES_CATALOGO[alias];
+  }
+  const norm = normalizarTextoCatalogo(nombre);
+  const regla = REGLAS_IMAGEN.find(r => r.match.test(norm));
+  return regla ? regla.img : "";
+}
+
+function resolverDescripcionCatalogo(nombre, marca, variedad) {
+  const cestas = {
+    "box-s-campo": "Incluye Aceite de oliva virgen extra en lata (250 ml), Crema de queso de cabra y cebolla caramelizada con aceite de oliva virgen extra (120 g), Pimientos asados en almíbar (220 g), Miel de azahar (300 g) y Paté de perdiz (120 g).",
+    "cesta-s-picoteo": "Incluye Aceite de oliva virgen extra en lata (500 ml), Tomates secos al sol en aceite de oliva virgen extra (220 g), Picos con aceite de oliva virgen extra (125 g), Miel de romero (300 g), Mermelada de aceitunas verdes (250 g) y Crema de aceitunas verdes (180 g).",
+    "cesta-m-seleccion": "Incluye Aceite de oliva virgen extra con sabor a limón (250 ml), Vinagre de Jerez D.O. (250 ml), Aceite de oliva virgen extra Selección (500 ml), Picos con aceite de oliva virgen extra (125 g), Aceite de oliva virgen extra con sabor a pimienta (250 ml), Copos de sal marina con sabor a chile (165 g), Crema de setas comestible (180 g) y Crema de pimiento rojo y berenjena (180 g)."
+  };
+  const id = slugCatalogo(nombre);
+  if (Object.prototype.hasOwnProperty.call(cestas, id)) return cestas[id];
+  if (marca && marca.texto) return marca.texto;
+  const base = RESUMEN_FAMILIA[variedad.id] || variedad.resumen || "";
+  return base ? `${nombre}. ${base}` : nombre;
+}
+
 const CATALOGO = Object.create(null);
 for (const variedad of VARIEDADES_CATALOGO) {
   for (const marca of variedad.marcas || []) {
     for (const grupo of marca.grupos || [{ productos: marca.productos || [] }]) {
-      for (const nombre of grupo.productos) {
+      for (const nombre of grupo.productos || []) {
         const id = slugCatalogo(nombre);
         if (CATALOGO[id]) throw new Error(`Slug duplicado: ${id}`);
+        const meta = PRECIOS_Y_STOCK[id] || {};
         CATALOGO[id] = {
+          id,
           nombre,
+          categoria: variedad.id,
           proveedor: marca.nombre,
-          precio: null, // TODO: precio
-          imagen: IMAGENES_CATALOGO[nombre] || "", // TODO: imagen si no está disponible
-          descripcion: marca.texto || variedad.resumen,
-          stripeUrl: "", // TODO: URL de Stripe
-          stripePriceId: "" // TODO: identificador de Stripe
+          formato: meta.formato || "",
+          precio: typeof meta.precio === "number" ? meta.precio : null,
+          agotado: Boolean(meta.agotado),
+          imagen: resolverImagenProducto(nombre, id),
+          descripcion: resolverDescripcionCatalogo(nombre, marca, variedad),
+          stripeUrl: "",
+          stripePriceId: ""
         };
       }
     }
   }
 }
 
-const CLAVE_CARRITO = "carrito_despensa";
+const CLAVE_CARRITO = "cazurra_carrito";
 function leerCarrito() {
   const guardado = localStorage.getItem(CLAVE_CARRITO);
   const carrito = guardado === null ? [] : JSON.parse(guardado);
-  if (!Array.isArray(carrito) || !carrito.every(item =>
-    item && typeof item.id === "string" && Number.isSafeInteger(item.cantidad) && item.cantidad > 0
-  )) throw new Error("Formato de carrito inválido");
+  if (!Array.isArray(carrito)) throw new Error("Formato de carrito inválido");
   return carrito;
 }
 function guardarCarrito(carrito) {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+}
+function obtenerCarrito() {
+  return leerCarrito();
 }

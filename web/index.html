@@ -51,16 +51,20 @@ a{color:inherit}
 .portada .wrap{width:100%}
 .logo{display:block;height:min(380px,50svh);width:auto;max-width:100%;justify-self:center}
 .hero-titulo{text-align:center;margin:0 0 28px}
-.hero-columnas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:center}
+.hero-titulo a{display:inline-block;color:inherit;cursor:pointer;text-decoration:none;transition:color 180ms ease,text-shadow 180ms ease}
+.hero-titulo a:hover,.hero-titulo a:focus-visible{color:#fff9e2;text-decoration:underline;text-decoration-color:var(--crema);text-decoration-thickness:2px;text-underline-offset:.14em;text-shadow:0 0 10px rgba(254,245,209,.28);animation:alianza-pulso 1.2s ease-in-out infinite}
+@keyframes alianza-pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.hero-titulo a{transition:none}.hero-titulo a:hover,.hero-titulo a:focus-visible{animation:none;transform:none}}
+.hero-columnas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.1fr);gap:32px;align-items:center}
 .hero-marca,.hero-centro{text-align:center}
-.hero-marca a{display:inline-block}
-.hero-marca .logo{margin:0 auto}
+.hero-marca a{display:flex;align-items:center;justify-content:center;height:min(380px,50svh)}
+.hero-marca .logo{height:100%;margin:0 auto;object-fit:contain}
 .hero-marca p{margin:12px 0 0;white-space:pre-line}
 .hero-centro .intro{margin-top:0}
 .hero-centro .intro p{margin:0 auto 24px}
 .hero-centro .botones{justify-content:center}
-.hero-marca .chinata-link{display:block;width:280px;margin:0 auto}
-.chinata-logo{display:block;width:100%;height:auto}
+.hero-marca .chinata-link{width:100%;margin:0 auto}
+.chinata-logo{display:block;width:100%;height:100%;object-fit:contain}
 .intro{margin-top:32px}
 .intro p{margin:0 0 24px;font-size:1.15rem;max-width:44ch}
 .botones{display:flex;flex-wrap:wrap;gap:12px}
@@ -170,7 +174,7 @@ footer{background:var(--burdeos);color:var(--crema);padding:24px 0;font-size:.92
 @media (max-width:780px){
   .hero-columnas,.info,.carta,.variedad .wrap,.tarjetas{grid-template-columns:1fr}
   .logo{height:min(210px,26svh)}
-  .hero-marca .chinata-link{width:230px}
+  .hero-marca a{height:min(210px,26svh)}
   .logo-link .logo-ico{height:60px;width:auto}
   .logo-link .nombre-img{height:34px}
   .variedad .wrap{gap:20px}
