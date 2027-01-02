@@ -19,10 +19,6 @@ const VARIEDADES_CATALOGO = [
         origen: "Villaquejida (León)",
         texto: "Empresa familiar del sur de León dedicada a la elaboración de embutidos y salazones desde hace generaciones. Cría su propio ganado y elabora de forma artesanal.",
         productos: ["Cecina de wagyu loncheada", "Cecina de toro de lidia loncheada", "Cecina de vacuno loncheada"]
-      },
-      {
-        nombre: "Cárnicas Marcelo",
-        productos: ["Cecina de Angus"]
       }
     ]
   },
@@ -53,9 +49,8 @@ const VARIEDADES_CATALOGO = [
         ]
       },
       {
-        nombre: "Ribera Real",
-        origen: "León",
-        productos: ["Botillo de León"]
+        nombre: "Embutidos Ezequiel",
+        productos: ["Chorizo al ajo negro", "Chorizo ciervo y cerdo", "Chorizo extra herradura", "Chorizo extra picante herradura", "Chorizo vaca herradura", "Taco cecina"]
       }
     ]
   },
@@ -99,6 +94,14 @@ const VARIEDADES_CATALOGO = [
         origen: "Valdevimbre (León)",
         texto: "Destilería fundada en 1944 y llevada por tres generaciones de la misma familia, especializada en aguardientes y licores. Su vermut se elabora con uva prieto picudo de la zona.",
         productos: ["Aguardiente (40º)", "Licor de hierbas (30º)", "Crema de orujo (15º)", "Licor de café (30º)", "Vermut (15º)"]
+      },
+      {
+        nombre: "Bodega Palomares",
+        productos: ["Impresiones (blanco)", "Impresiones (rosado)"]
+      },
+      {
+        nombre: "Bodega Habla",
+        productos: ["Habla de ti (blanco)"]
       }
     ]
   },
@@ -138,7 +141,7 @@ const VARIEDADES_CATALOGO = [
         nombre: "Zarandiel",
         origen: "Valle del Curueño (León)",
         texto: "Quesería artesana que desde 2015 elabora sus quesos solo con la leche de su propio rebaño de ovejas. Fue pionera en León con los quesos de oveja de pasta blanda y corteza de Penicillium, al estilo del camembert y el brie, que normalmente se hacen con leche de vaca o de cabra.",
-        productos: ["Queso Curueño (pata de mulo) mantecoso", "Queso Llágano cremoso de oveja", "Queso semicurado de oveja", "Crema de queso de oveja"]
+        productos: ["Queso Curueño (pata de mulo) mantecoso", "Queso Llágano cremoso de oveja", "Queso semicurado de oveja", "Crema de queso de oveja", "Queso Curueño pata de mulo (curado)"]
       },
       {
         nombre: "Marqués de Mendiola",
@@ -223,11 +226,11 @@ const VARIEDADES_CATALOGO = [
         nombre: "La Chinata",
         origen: "Plasencia (Cáceres)",
         grupos: [
-          { titulo: "Aceites, vinagres y condimentos", productos: ["Biberón de AOVE rojo", "Biberón de AOVE verde", "Biberón de AOVE amarillo", "Aceite de oliva virgen extra, botella cuadrada", "Aceite de oliva virgen extra, botella de vidrio", "Aceite de oliva virgen extra Manzanilla Cacereña", "Vinagre de Jerez", "Crema balsámica con sabor a higo", "Condimento de vinagre balsámico con higo", "Condimento de vinagre balsámico con miel", "Condimento de trufa", "Condimento de boletus edulis", "Condimento de romero y pimienta", "Escamas de pimentón dulce", "Molinillo de sal rosa del Himalaya", "Pack de sales condimentadas", "Mayonesa de trufa"] },
-          { titulo: "Patés y cremas para untar", productos: ["Crema de boletus y trufa", "Crema de pimientos y aceitunas", "Crema de queso Torta Extremeña", "Pack de 3 cremas de queso", "Pesto", "Paté de ciervo al Pedro Ximénez", "Paté de faisán con trufas", "Paté de ibérico con cerezas", "Paté ibérico al pimentón con AOVE", "Paté de secreto ibérico", "Paté de morcilla con piñones", "Paté de langosta", "Paté de bonito con piquillos", "Paté de pulpo a la gallega"] },
-          { titulo: "Aperitivos y conservas", productos: ["Aceituna Campo Real", "Aceituna manzanilla partida al pimentón", "Aceituna gordal rellena de jalapeño", "Piparras con AOVE", "Pimientos rellenos de jamón", "Carrilleras de cerdo", "Morcilla patatera", "Queso de oveja con aceite", "Cebolla caramelizada al vinagre de Jerez", "Mermelada de pimiento asado", "Mermelada de manzana con canela", "Mermelada de mango con cava", "Regañás con AOVE"] },
+          { titulo: "Aceites, vinagres y condimentos", productos: ["Biberón de AOVE rojo", "Biberón de AOVE verde", "Biberón de AOVE amarillo", "Aceite de oliva virgen extra, botella cuadrada", "Aceite de oliva virgen extra, botella de vidrio", "Aceite de oliva virgen extra Manzanilla Cacereña", "Vinagre de Jerez", "Crema balsámica con sabor a higo", "Condimento de vinagre balsámico con higo", "Condimento de vinagre balsámico con miel", "Condimento de trufa", "Condimento de boletus edulis", "Condimento de romero y pimienta", "Escamas de pimentón dulce", "Molinillo de sal rosa del Himalaya", "Pack de sales condimentadas", "Mayonesa de trufa", "Lata AOVE 5L", "Lata AOVE 3L", "Lata AOVE 250ml", "Lata AOVE ESPAÑA 100ml", "Lata AOVE EXTREMADURA 100ml", "Salsa Brava", "Vinagre de Jerez 100 ml"] },
+          { titulo: "Patés y cremas para untar", productos: ["Crema de boletus y trufa", "Crema de pimientos y aceitunas", "Crema de queso Torta Extremeña", "Pack de 3 cremas de queso", "Pesto", "Paté de ciervo al Pedro Ximénez", "Paté de faisán con trufas", "Paté de ibérico con cerezas", "Paté ibérico al pimentón con AOVE", "Paté de secreto ibérico", "Paté de morcilla con piñones", "Paté de langosta", "Paté de bonito con piquillos", "Paté de pulpo a la gallega", "Hummus con AOVE", "Crema de queso de cabra con cebolla caramelizada", "Paté de cangrejo", "Crema de queso azul con trufa"] },
+          { titulo: "Aperitivos y conservas", productos: ["Aceituna Campo Real", "Aceituna manzanilla partida al pimentón", "Aceituna gordal rellena de jalapeño", "Piparras con AOVE", "Pimientos rellenos de jamón", "Carrilleras de cerdo", "Morcilla patatera", "Queso de oveja con aceite", "Cebolla caramelizada al vinagre de Jerez", "Mermelada de pimiento asado", "Mermelada de manzana con canela", "Mermelada de mango con cava", "Regañás con AOVE", "Cerveza artesana aceituna"] },
           { titulo: "Dulces y mieles", productos: ["Polvorones de almendra", "Polvorones de pistacho", "Galletas de chocolate con AOVE", "Miel de azahar", "Miel de romero"] },
-          { titulo: "Cosmética natural", productos: ["Sérum facial regenerador antioxidante", "Crema hidronutritiva facial 24 h", "Crema regeneradora intensiva", "Crema facial nutritiva CBD", "Contorno de ojos CBD", "Aceite calmante CBD", "Aceite reparador de noche", "Aceite milagroso", "Bálsamo desmaquillante rostro y ojos", "Mascarilla facial hidratante reparadora", "Crema hidratante de miel", "Gel de baño de miel", "Aceite gel de baño de higo", "Champú suave Natural Edition", "Bálsamo labial de cereza", "Bálsamo reparador de labios y nariz", "Jabón de manos exfoliante Botánica", "Jabón al aceite de oliva", "Jabón al aceite de oliva plisado", "Pack de 4 jabones artesanos"] },
+          { titulo: "Cosmética natural", productos: ["Sérum facial regenerador antioxidante", "Crema hidronutritiva facial 24 h", "Crema regeneradora intensiva", "Crema facial nutritiva CBD", "Contorno de ojos CBD", "Aceite calmante CBD", "Aceite reparador de noche", "Aceite milagroso", "Bálsamo desmaquillante rostro y ojos", "Mascarilla facial hidratante reparadora", "Crema hidratante de miel", "Gel de baño de miel", "Aceite gel de baño de higo", "Champú suave Natural Edition", "Bálsamo labial de cereza", "Bálsamo reparador de labios y nariz", "Jabón de manos exfoliante Botánica", "Jabón al aceite de oliva", "Jabón al aceite de oliva plisado", "Pack de 4 jabones artesanos", "Acondicionador capilar AOVE"] },
           { titulo: "Cestas y lotes", productos: ["Box S Campo", "Cesta S Picoteo", "Cesta M Selección", "Cesta cosmética de miel"] }
         ]
       }
@@ -247,8 +250,8 @@ const IMAGENES_CATALOGO = {
   "Aceituna gordal rellena de jalapeño": "img/gordal_jalapeno.png",
   "Aceituna manzanilla partida al pimentón": "img/aceituna_manzanilla.png",
   "Aguardiente (40º)": "img/aguardiente.png",
-  "Albóndigas de ternera en salsa de tomate": "",
-  "Albóndigas de ternera en salsa de verduras": "",
+  "Albóndigas de ternera en salsa de tomate": "img/albondigas_salsa_tomate.png",
+  "Albóndigas de ternera en salsa de verduras": "img/albondigas_ternera.png",
   "Bálsamo desmaquillante rostro y ojos": "img/desmaquillante.png",
   "Bálsamo labial de cereza": "img/balsamo_cereza.png",
   "Bálsamo reparador de labios y nariz": "img/balsamo_reparador.png",
@@ -257,14 +260,14 @@ const IMAGENES_CATALOGO = {
   "Biberón de AOVE verde": "img/biberon_verde.png",
   "Botillo de León": "img/botillo_leon.png",
   "Box S Campo": "img/box_s_campo.png",
-  "Caldereta de ternera tradicional": "",
-  "Callos de búfalo": "img/callos_bufalo.jpg",
+  "Caldereta de ternera tradicional": "img/caldereta_ternera.png",
+  "Callos de búfalo": "img/callos_bufalo.png",
   "Carrilleras de cerdo": "img/carrilleras.png",
   "Cebolla caramelizada al vinagre de Jerez": "img/cebolla_caramelizada.png",
   "Cecina de Angus": "img/cecina_angus.png",
   "Cecina de toro de lidia loncheada": "img/cecina_toro_lidia.png",
-  "Cecina de vacuno loncheada": "img/cecina_vacuno.jpg",
-  "Cecina de wagyu loncheada": "img/cecina_wagyu.jpg",
+  "Cecina de vacuno loncheada": "img/cecina_vacuno.png",
+  "Cecina de wagyu loncheada": "img/cecina_wagyu.png",
   "Centro de jamón": "img/centro_jamon.png",
   "Cesta cosmética de miel": "img/cesta_miel.png",
   "Cesta M Selección": "img/cesta_m_seleccion.png",
@@ -305,12 +308,15 @@ const IMAGENES_CATALOGO = {
   "Galletas de chocolate con AOVE": "img/galletas.png",
   "Garbanzos con setas": "img/garbanzos.png",
   "Gel de baño de miel": "img/gel_bano_miel.png",
+  "Habla de ti (blanco)": "img/vino_habla_ti.png",
+  "Impresiones (blanco)": "img/impresiones_blanco.png",
+  "Impresiones (rosado)": "img/impresiones_rosado.png",
   "Isabelino Verdejo 2025": "img/isabelino_verdejo.png",
   "Jabón al aceite de oliva": "img/jabon_aceite.png",
   "Jabón al aceite de oliva plisado": "img/jabon_plisado.png",
   "Jabón de manos exfoliante Botánica": "img/jaboon_manos.png",
-  "Jamón ibérico loncheado": "img/sobre_jamon_iberico.jpg",
-  "Jamón serrano reserva": "img/sobre_jamon_serrano_reserva.jpg",
+  "Jamón ibérico loncheado": "img/sobre_jamon_iberico.png",
+  "Jamón serrano reserva": "img/sobre_jamon_serrano_reserva.png",
   "Lengua curada de vaca loncheada": "img/sobre_lengua_vaca.png",
   "Lentejas terracampinas": "img/lentejas.png",
   "Licor de café (30º)": "img/licor_cafe.png",
@@ -374,14 +380,49 @@ const IMAGENES_CATALOGO = {
   "Tacos de puerro en vinagreta silvestre": "img/tacos_puerro.png",
   "Tomate frito natural": "img/tomate_frito_natural.png",
   "Tomate natural triturado": "img/tomate_triturado.png",
-  "Turrón de leche": "",
+  "Turrón de leche": "img/turron_leche.png",
   "Vermut (15º)": "img/vermut.png",
   "Vinagre de higo": "img/vinagre_higo.png",
   "Vinagre de Jerez": "img/vinagre.png",
   "Vino Habla de ti": "img/vino_habla_ti.png", 
   "Vino impresiones blanco": "img/vino_impresiones_blanco.png", 
-  "Vino impresiones tinto": "img/vino_impresiones_tinto.png" 
+  "Vino impresiones tinto": "img/vino_impresiones_tinto.png",
+  "Queso Curueño pata de mulo (curado)": "img/zarandiel_queso_curado.png",
+  "Chorizo al ajo negro": "img/chorizo_ajo_negro.png",
+  "Chorizo ciervo y cerdo": "img/chorizo_ciervo_cerdo.png",
+  "Chorizo extra herradura": "img/chorizo_extra_herradura.png",
+  "Chorizo extra picante herradura": "img/chorizo_extra_picante_herradura.png",
+  "Chorizo vaca herradura": "img/horizo_vaca_herradura.png",
+  "Taco cecina": "img/taco_cecina.png",
+  "Lata AOVE 5L": "img/lata_AOVE_5L.png",
+  "Lata AOVE 3L": "img/lata_AOVE_3L.png",
+  "Lata AOVE 250ml": "img/lata_AOVE_250ml.png",
+  "Lata AOVE ESPAÑA 100ml": "img/AOVE_españa_100ml.png",
+  "Lata AOVE EXTREMADURA 100ml": "img/AOVE_extremadura_100ml.png",
+  "Hummus con AOVE": "img/hummus_AOVE.png",
+  "Salsa Brava": "img/salsa_brava.png",
+  "Crema de queso de cabra con cebolla caramelizada": "img/pate_queso_cabra.png",
+  "Paté de cangrejo": "img/pate_cangrejo.png",
+  "Crema de queso azul con trufa": "img/crema_queso_azul_trufa.png",
+  "Acondicionador capilar AOVE": "img/acondicionador_AOVE.png",
+  "Cerveza artesana aceituna": "img/cerveza_aceituna.png",
+  "Vinagre de Jerez 100 ml": "img/vinagre_jerez_100ml.png"
 };
+
+// Fotos nuevas de producto: se funden con el fondo. Las cestas conservan el suyo.
+const PRODUCTOS_SIN_FONDO = new Set([
+  "Queso Curueño pata de mulo (curado)", "Turrón de leche",
+  "Caldereta de ternera tradicional", "Albóndigas de ternera en salsa de verduras", "Albóndigas de ternera en salsa de tomate",
+  "Chorizo al ajo negro", "Chorizo ciervo y cerdo", "Chorizo extra herradura", "Chorizo extra picante herradura", "Chorizo vaca herradura", "Taco cecina",
+  "Lata AOVE 5L", "Lata AOVE 3L", "Lata AOVE 250ml", "Lata AOVE ESPAÑA 100ml", "Lata AOVE EXTREMADURA 100ml",
+  "Hummus con AOVE", "Salsa Brava", "Crema de queso de cabra con cebolla caramelizada", "Paté de cangrejo", "Crema de queso azul con trufa",
+  "Acondicionador capilar AOVE", "Cerveza artesana aceituna", "Vinagre de Jerez 100 ml"
+]);
+
+function claseImagenProducto(nombre) {
+  if (nombre === "Cesta cosmética de miel") return "img-cesta";
+  return PRODUCTOS_SIN_FONDO.has(nombre) ? "img-sin-fondo" : "";
+}
 
 const ALIAS_SLUG_CATALOGO = {
   "cecina-wagyu-loncheada": "cecina-wagyu",
@@ -406,7 +447,6 @@ const PRECIOS_Y_STOCK = {
   "cecina-de-wagyu-loncheada": { formato: "50 g", precio: 8.99, agotado: false },
   "cecina-de-toro-de-lidia-loncheada": { formato: "100 g", precio: 8.99, agotado: false },
   "cecina-de-vacuno-loncheada": { formato: "100 g", precio: 8.5, agotado: false },
-  "cecina-de-angus": { formato: "100 g", precio: 8.9, agotado: false },
   "chorizo-de-herradura-dulce": { formato: "500 g aprox.", precio: 8.99, agotado: false },
   "chorizo-de-herradura-picante": { formato: "500 g", precio: 8.99, agotado: false },
   "chorizo-extra-loncheado": { formato: "100 g", precio: 6.5, agotado: false },
@@ -423,7 +463,12 @@ const PRECIOS_Y_STOCK = {
   "morcilla-curada": { formato: "600 g", precio: 6.75, agotado: false },
   "morcilla-de-ciervo": { formato: "265 g aprox.", precio: 5.6, agotado: false },
   "morcilla-en-tarro": { formato: "300 g", precio: 7.5, agotado: false },
-  "botillo-de-leon": { formato: "1 kg aprox.", precio: 9.15, agotado: false },
+  "chorizo-al-ajo-negro": { formato: "425 g", precio: 8.9, agotado: false },
+  "chorizo-ciervo-y-cerdo": { formato: "325 g", precio: 7.9, agotado: false },
+  "chorizo-extra-herradura": { formato: "425 g", precio: 8.4, agotado: false },
+  "chorizo-extra-picante-herradura": { formato: "425 g", precio: 8.4, agotado: false },
+  "chorizo-vaca-herradura": { formato: "425 g", precio: 7.9, agotado: false },
+  "taco-cecina": { formato: "", precio: 12.5, agotado: false },
   "pardevalles-albarin-2025-blanco": { formato: "", precio: 10.99, agotado: false },
   "isabelino-verdejo-2025": { formato: "", precio: 7.5, agotado: false },
   "cuatro-pasos-mencia-tinto": { formato: "", precio: 8.7, agotado: false },
@@ -447,6 +492,10 @@ const PRECIOS_Y_STOCK = {
   "queso-tierno-con-trufa": { formato: "250 g aprox.", precio: 9.5, agotado: false },
   "queso-tierno-con-pistachos": { formato: "250 g aprox.", precio: 10.99, agotado: false },
   "queso-tierno-con-ajo-negro": { formato: "250 g aprox.", precio: 11.99, agotado: false },
+  "queso-curueno-pata-de-mulo-curado": { formato: "250 g aprox.", precio: 8.5, agotado: false },
+  "caldereta-de-ternera-tradicional": { formato: "400 g", precio: 12.99, agotado: false },
+  "albondigas-de-ternera-en-salsa-de-verduras": { formato: "400 g", precio: 12.99, agotado: false },
+  "albondigas-de-ternera-en-salsa-de-tomate": { formato: "400 g", precio: 12.99, agotado: false },
   "pimiento-entrecallao": { formato: "660 g", precio: 8.99, agotado: false },
   "pimiento-morron-asado": { formato: "290 g", precio: 8.1, agotado: false },
   "escalivada-tradicional": { formato: "290 g", precio: 8.1, agotado: false },
@@ -467,6 +516,20 @@ const PRECIOS_Y_STOCK = {
   "chocolate-extrafino-con-leche-y-almendras-enteras": { formato: "200 g", precio: 7.5, agotado: false },
   "chocolate-3-sabores": { formato: "200 g", precio: 7.5, agotado: false },
   "chocolate-a-la-taza-familiar": { formato: "300 g", precio: 6.6, agotado: false },
+  "turron-de-leche": { formato: "200 g", precio: 7.5, agotado: false },
+  "lata-aove-5l": { formato: "5 L", precio: 32.6, agotado: false },
+  "lata-aove-3l": { formato: "3 L", precio: 21.55, agotado: false },
+  "lata-aove-250ml": { formato: "250 ml", precio: 3.85, agotado: false },
+  "lata-aove-espana-100ml": { formato: "100 ml", precio: 2.6, agotado: false },
+  "lata-aove-extremadura-100ml": { formato: "100 ml", precio: 2.6, agotado: false },
+  "hummus-con-aove": { formato: "180 g", precio: 3.6, agotado: false },
+  "salsa-brava": { formato: "250 g", precio: 4.8, agotado: false },
+  "crema-de-queso-de-cabra-con-cebolla-caramelizada": { formato: "120 g", precio: 3.6, agotado: false },
+  "pate-de-cangrejo": { formato: "120 g", precio: 3.6, agotado: false },
+  "crema-de-queso-azul-con-trufa": { formato: "120 g", precio: 3.6, agotado: false },
+  "acondicionador-capilar-aove": { formato: "250 ml", precio: 6.5, agotado: false },
+  "cerveza-artesana-aceituna": { formato: "330 ml", precio: 2.5, agotado: false },
+  "vinagre-de-jerez-100-ml": { formato: "100 ml", precio: 1.9, agotado: false },
   "biberon-de-aove-rojo": { formato: "300 ml", precio: 5.2, agotado: false },
   "biberon-de-aove-verde": { formato: "300 ml", precio: 5.25, agotado: false },
   "biberon-de-aove-amarillo": { formato: "300 ml", precio: 4.99, agotado: false },
@@ -595,7 +658,8 @@ function resolverDescripcionCatalogo(nombre, marca, variedad) {
   const cestas = {
     "box-s-campo": "Incluye Aceite de oliva virgen extra en lata (250 ml), Crema de queso de cabra y cebolla caramelizada con aceite de oliva virgen extra (120 g), Pimientos asados en almíbar (220 g), Miel de azahar (300 g) y Paté de perdiz (120 g).",
     "cesta-s-picoteo": "Incluye Aceite de oliva virgen extra en lata (500 ml), Tomates secos al sol en aceite de oliva virgen extra (220 g), Picos con aceite de oliva virgen extra (125 g), Miel de romero (300 g), Mermelada de aceitunas verdes (250 g) y Crema de aceitunas verdes (180 g).",
-    "cesta-m-seleccion": "Incluye Aceite de oliva virgen extra con sabor a limón (250 ml), Vinagre de Jerez D.O. (250 ml), Aceite de oliva virgen extra Selección (500 ml), Picos con aceite de oliva virgen extra (125 g), Aceite de oliva virgen extra con sabor a pimienta (250 ml), Copos de sal marina con sabor a chile (165 g), Crema de setas comestible (180 g) y Crema de pimiento rojo y berenjena (180 g)."
+    "cesta-m-seleccion": "Incluye Aceite de oliva virgen extra con sabor a limón (250 ml), Vinagre de Jerez D.O. (250 ml), Aceite de oliva virgen extra Selección (500 ml), Picos con aceite de oliva virgen extra (125 g), Aceite de oliva virgen extra con sabor a pimienta (250 ml), Copos de sal marina con sabor a chile (165 g), Crema de setas comestible (180 g) y Crema de pimiento rojo y berenjena (180 g).",
+    "cesta-cosmetica-de-miel": "Incluye Bálsamo protector de labios Miel SPF15, Crema de manos y uñas Miel, Crema corporal Miel y Gel de ducha Miel."
   };
   const id = slugCatalogo(nombre);
   if (Object.prototype.hasOwnProperty.call(cestas, id)) return cestas[id];

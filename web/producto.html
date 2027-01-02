@@ -17,6 +17,7 @@
     .producto { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
     .foto { min-height: 240px; background: var(--crema2); display: grid; place-items: center; }
     .foto img { display: block; width: 100%; max-height: 500px; object-fit: contain; }
+    .foto img.img-sin-fondo { mix-blend-mode: multiply; background: transparent; }
     h1 { font-family: "Playfair Display", Georgia, serif; color: var(--burdeos); line-height: 1.2; }
     .precio { font-weight: 700; color: var(--burdeos); }
     button { font: 700 1rem "Caudex", Georgia, serif; background: var(--burdeos); color: var(--crema); padding: 13px 24px; border: 0; border-radius: 4px; cursor: pointer; }
@@ -94,6 +95,7 @@
           imagen.hidden = true;
           document.getElementById("sin-imagen").hidden = false;
         });
+        imagen.className = claseImagenProducto(producto.nombre);
         imagen.src = producto.imagen;
         imagen.alt = producto.nombre;
         imagen.hidden = false;
