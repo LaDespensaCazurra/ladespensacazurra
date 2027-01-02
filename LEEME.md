@@ -8,6 +8,7 @@ La web pública es **https://ladespensacazurra.com**. Está alojada en Netlify y
 - **`web/index.html`**: página principal. Aquí están la mayoría de los textos, los datos de contacto y el diseño.
 - **`web/catalogo.js`**: información de los productos del catálogo y de las páginas de producto.
 - **`web/img/`**: fotografías, logos e iconos usados en la web. Si cambias una imagen, conserva su nombre y su ubicación para que la página pueda encontrarla.
+- **`scripts/optimizar_imagenes.py`**: genera las fotos de producto en WebP (máximo 800 × 800, calidad 80) y actualiza las rutas disponibles en el catálogo, sin borrar los originales. Requiere Python y Pillow: `python -m pip install pillow`. Ejecútalo desde la raíz con `python scripts/optimizar_imagenes.py`.
 - **`qr/`**: imágenes de los códigos QR de la web.
 - **`netlify.toml`**: ajustes técnicos de publicación. No hace falta tocarlo para cambiar textos o fotos.
 

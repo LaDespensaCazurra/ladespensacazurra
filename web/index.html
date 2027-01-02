@@ -958,7 +958,7 @@ function pintar() {
       `<h3>En la despensa</h3><ul class="carta">${v.productos.map(p => {
         const precio = T.ventaOnline ? `<span class="puntos"></span><span class="precio">${euros(p.precio)}</span>` : "";
         const pedir = T.ventaOnline && T.whatsapp ? `<a class="pedir" href="https://wa.me/${esc(T.whatsapp)}?text=${encodeURIComponent("Hola, quiero pedir: " + p.nombre)}">Pedir por WhatsApp</a>` : "";
-        return `<li>${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}">` : ""}<div class="fila"><h4>${esc(p.nombre)}</h4>${precio}</div><p>${esc(p.descripcion)}</p>${pedir}</li>`;
+        return `<li>${p.imagen ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">` : ""}<div class="fila"><h4>${esc(p.nombre)}</h4>${precio}</div><p>${esc(p.descripcion)}</p>${pedir}</li>`;
       }).join("")}</ul>`;
     const activa = VProductos.some(v => v.id === h) ? h : VProductos[0].id;
     return `<section style="padding-bottom:28px"><div class="wrap" style="display:block">${titulo("productos", "Nuestros productos", "h1", "grande")}<p class="sub">${esc(T.subProductos)}</p></div></section>
@@ -973,7 +973,7 @@ function pintar() {
       const id = slugCatalogo(x), datos = PRECIOS_Y_STOCK[id], imagen = resolverImagenProducto(x, id);
       const precio = datos && typeof datos.precio === "number" ? euros(datos.precio) : "Precio pendiente";
       return `<li><a href="producto.html?id=${encodeURIComponent(id)}">
-        <span class="pm-foto" aria-hidden="true"><span>Sin foto</span>${imagen ? `<img class="${claseImagenProducto(x)}" src="${esc(imagen)}" alt="" loading="lazy">` : ""}</span>
+        <span class="pm-foto" aria-hidden="true"><span>Sin foto</span>${imagen ? `<img class="${claseImagenProducto(x)}" src="${esc(imagen)}" alt="" loading="lazy" decoding="async">` : ""}</span>
         <span class="pm-producto-nombre">${esc(x)}</span><span class="pm-producto-precio">${esc(precio)}</span>${datos && datos.agotado ? `<span class="pm-agotado">Agotado</span>` : ""}
       </a></li>`;
     };
