@@ -11,7 +11,8 @@
   <style>
     :root { --burdeos: #680F0F; --crema: #FEF5D1; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--crema); color: #1A1414; font: clamp(1.1rem, 2.6vw, 1.85rem)/1.35 "Libre Bodoni", Georgia, serif; }
+    body { margin: 0; min-height: 100vh; overflow-x: clip; background: var(--crema); color: #1A1414; font: clamp(1.1rem, 2.6vw, 1.85rem)/1.35 "Libre Bodoni", Georgia, serif; }
+    img, svg { max-width: 100%; height: auto; }
     main { max-width: 1140px; margin: 0 auto; padding: 20px 24px 40px; }
     a { color: var(--burdeos); }
     a:focus-visible { outline: 3px solid var(--burdeos); outline-offset: 3px; }
@@ -32,15 +33,15 @@
 <body>
   <main>
     <a class="volver" href="index.html">← Volver al inicio</a>
-    <h1><img src="img/alianza-titulo.png" width="1098" height="76" alt="¡La Despensa Cazurra y La Chinata van de la mano!"></h1>
+    <h1><img src="img/alianza-titulo.webp" width="1098" height="76" alt="¡La Despensa Cazurra y La Chinata van de la mano!"></h1>
     <p class="texto">La Despensa Cazurra con sus productos leoneses y La Chinata con sus productos extremeños, hacen que nuestra página sea el lugar perfecto para hacer un pedido de productos Gourmet y una de las mejores opciones para llevar a su mesa productos de calidad, muchos de ellos premiados por jurado internacional como nuestras mieles, chorizos o quesos. Todo junto en la misma página para facilitar tus compras.</p>
     <div class="emblemas">
       <a href="productos.html?marca=chinata" target="_blank" rel="noopener noreferrer">
-        <img src="img/alianza-chinata.png" width="328" height="328" alt="Ver productos de La Chinata">
+        <img src="img/alianza-chinata.webp" width="328" height="328" alt="Ver productos de La Chinata">
       </a>
-      <img class="apreton" src="img/alianza-manos.png" width="292" height="210" alt="Apretón de manos">
+      <img class="apreton" src="img/alianza-manos.webp" width="292" height="210" alt="Apretón de manos">
       <a href="productos.html" target="_blank" rel="noopener noreferrer">
-        <img src="img/alianza-despensa.png" width="328" height="328" alt="Ver todos los productos de La Despensa Cazurra">
+        <img src="img/alianza-despensa.webp" width="328" height="328" alt="Ver todos los productos de La Despensa Cazurra">
       </a>
     </div>
   </main>

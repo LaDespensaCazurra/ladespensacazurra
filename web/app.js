@@ -6,7 +6,7 @@
 
 const TIENDA = {
   nombre: "La Despensa Cazurra",
-  logo: "img/logo.png",
+  logo: "img/logo_despensa.webp",
   fotoTienda: "img/tienda.jpg",
   logoNombre: "",                   // vacío = se escribe el nombre en texto (evita el texto "Logo")
   logoNombreOscuro: "",             // vacío = se escribe el nombre en texto en el cartel de portada
@@ -54,7 +54,7 @@ const TIENDA = {
 };
 
 const LEGAL = {
-  titular: "FAMA Reyes Servicios Inmobiliarios S.L.",
+  titular: "La Despensa Cazurra FRSI S.L.",
   nif: "B83921064",
   domicilio: "Calle Barcelona, 2, 28945 Fuenlabrada (Madrid)",
   registro: "",
@@ -520,7 +520,7 @@ function engancharEventosCarritoGlobales() {
 function resolverImagenApp(nombre, slugId) {
   if (typeof resolverImagenProducto === "function") return resolverImagenProducto(nombre, slugId);
   if (typeof IMAGENES_CATALOGO !== "undefined" && IMAGENES_CATALOGO[nombre]) return IMAGENES_CATALOGO[nombre];
-  return slugId ? `img/${slugId.replace(/-/g, "_")}.jpg` : "";
+  return slugId ? `img/${slugId.replace(/-/g, "_")}.webp` : "";
 }
 
 function buscarProductoPorSlug(slugObjetivo) {
@@ -569,7 +569,7 @@ function pintar() {
   const h = decodeURIComponent(location.hash.slice(1));
   const rutas = { inicio: "inicio", "donde-estamos": "donde", "nuestros-productos": "productos", nosotros: "nosotros", ayuda: "ayuda", "aviso-legal": "legal", privacidad: "legal", cookies: "legal" };
   const pagina = h.startsWith("producto/") ? "producto" : (rutas[h] || (V.some((v) => v.id === h) ? "productos" : "inicio"));
-  const logo = esc(T.logo || "img/logo.png");
+  const logo = esc(T.logo || "img/logo_despensa.webp");
   const nombreImg = T.logoNombre ? esc(T.logoNombre) : "";
   const menu = [["inicio", "#inicio", "Inicio"], ["donde", "#donde-estamos", "Dónde estamos"], ["productos", "#nuestros-productos", "Nuestros productos"], ["nosotros", "#nosotros", "Nosotros"], ["ayuda", "#ayuda", "Ayuda"]];
   const cant = obtenerCarrito().reduce((sum, item) => sum + (item.quantity || 0), 0);

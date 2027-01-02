@@ -1,0 +1,10 @@
+{
+  "name": "la-despensa-cazurra",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "stripe": "^18.0.0"
+  }
+}

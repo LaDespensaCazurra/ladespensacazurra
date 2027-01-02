@@ -707,3 +707,7 @@ function guardarCarrito(carrito) {
 function obtenerCarrito() {
   return leerCarrito();
 }
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { CATALOGO };
+}

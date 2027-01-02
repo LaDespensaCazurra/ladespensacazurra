@@ -8,11 +8,19 @@ La web pública es **https://ladespensacazurra.com**. Está alojada en Netlify y
 - **`web/index.html`**: página principal. Aquí están la mayoría de los textos, los datos de contacto y el diseño.
 - **`web/catalogo.js`**: información de los productos del catálogo y de las páginas de producto.
 - **`web/img/`**: fotografías, logos e iconos usados en la web. Si cambias una imagen, conserva su nombre y su ubicación para que la página pueda encontrarla.
-- **`scripts/optimizar_imagenes.py`**: genera las fotos de producto en WebP (máximo 800 × 800, calidad 80) y actualiza las rutas disponibles en el catálogo, sin borrar los originales. Requiere Python y Pillow: `python -m pip install pillow`. Ejecútalo desde la raíz con `python scripts/optimizar_imagenes.py`.
+- **`web/carrusel.js` y `web/img/carrusel/`**: fotos y funcionamiento del carrusel automático bajo la presentación de Inicio. Cada foto tiene una versión WebP de escritorio y otra terminada en `-movil.webp`.
+- **`netlify/functions/crear-checkout.js`**: crea el pago de Stripe con los precios y la disponibilidad de `web/catalogo.js`.
+- **`optimizar_imagenes.py`**: guarda los originales en `backup_imagenes/` y genera WebP de ancho máximo 800 px (1400 px para carruseles y banners), calidad 80. Requiere Python y Pillow: `python -m pip install pillow`. Ejecútalo desde la raíz con `python optimizar_imagenes.py` y actualiza las rutas de las imágenes nuevas en la web. Los iconos y la imagen para redes conservan sus originales por compatibilidad.
 - **`qr/`**: imágenes de los códigos QR de la web.
 - **`netlify.toml`**: ajustes técnicos de publicación. No hace falta tocarlo para cambiar textos o fotos.
 
 La página principal carga `catalogo.js`, pero no carga `app.js`. Para cambiar algo que se vea en la web, no edites `app.js` salvo que alguien que mantenga el sitio te indique que debes hacerlo.
+
+## Configurar pagos con Stripe
+
+En Netlify, añade la variable de entorno `STRIPE_SECRET_KEY` con la clave secreta de Stripe, sin guardarla en el repositorio. Usa primero una clave de prueba y prueba el pago en un despliegue de Netlify; abrir los archivos locales no ejecuta la función. Para instalar las dependencias y ejecutar las pruebas: `npm install` y `npm test`.
+
+El pago cobra los productos disponibles al precio del catálogo, pero no calcula gastos de envío ni solicita una dirección de entrega. El carrito no se vacía automáticamente y la vuelta a la web no confirma por sí sola el pago: comprueba los pedidos en Stripe antes de prepararlos.
 
 ## Cambiar un texto, un horario o un dato de contacto
 

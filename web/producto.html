@@ -9,20 +9,22 @@
     :root { --burdeos: #680F0F; --crema: #FEF5D1; --crema2: #F6E8B8; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin: 0; background: var(--crema); color: #2A0A0A; font: 1.125rem/1.6 "Caudex", Georgia, serif; }
+    body { margin: 0; overflow-x: clip; background: var(--crema); color: #2A0A0A; font: 1.125rem/1.6 "Caudex", Georgia, serif; }
+    img, svg { max-width: 100%; height: auto; }
     header { background: var(--burdeos); color: var(--crema); padding: 18px 20px; }
     header a { color: inherit; font: 700 1.2rem "Playfair Display", Georgia, serif; }
     main { max-width: 1040px; margin: auto; padding: 32px 20px; }
     a { color: var(--burdeos); }
-    .producto { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
-    .foto { min-height: 240px; aspect-ratio: 1; background: var(--crema2); display: grid; place-items: center; }
-    .foto img { display: block; width: 100%; max-height: 500px; object-fit: contain; }
+    .producto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
+    .producto > div { min-width: 0; overflow-wrap: anywhere; }
+    .foto { position: relative; min-width: 0; aspect-ratio: 1; overflow: hidden; background: var(--crema2); display: grid; place-items: center; }
+    .foto img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
     .foto img.img-sin-fondo { mix-blend-mode: multiply; background: transparent; }
     h1 { font-family: "Playfair Display", Georgia, serif; color: var(--burdeos); line-height: 1.2; }
     .precio { font-weight: 700; color: var(--burdeos); }
     button { font: 700 1rem "Caudex", Georgia, serif; background: var(--burdeos); color: var(--crema); padding: 13px 24px; border: 0; border-radius: 4px; cursor: pointer; }
     button:disabled { opacity: .55; cursor: not-allowed; }
-    @media (max-width: 780px) { .producto { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) { .producto { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
